@@ -7,6 +7,8 @@ public class EnemyBaseScript : MonoBehaviour
     bool isAttackingSchool = false;
     [SerializeField] LayerMask schoolLayer;
     [SerializeField] float speed;
+    [SerializeField] float frequency;
+    [SerializeField] float magnitude;
     private Vector2 direction = Vector2.down;
     Rigidbody2D rb;
     void Start()
@@ -29,7 +31,7 @@ public class EnemyBaseScript : MonoBehaviour
 
     void MoveFoward()
     {
-        rb.linearVelocity = direction * speed;
+        rb.linearVelocity = magnitude * Mathf.Ceil(Mathf.Sin(frequency * Time.time)) * direction * speed;
     }
 
     void AttackSchool()

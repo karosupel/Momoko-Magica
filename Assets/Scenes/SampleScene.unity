@@ -789,6 +789,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   speed: 0.3
+  frequency: 6
+  magnitude: 1
 --- !u!1 &859463505
 GameObject:
   m_ObjectHideFlags: 0
