@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EnemyStateManager : MonoBehaviour
@@ -10,15 +11,20 @@ public class EnemyStateManager : MonoBehaviour
     [SerializeField] float speed;
     [SerializeField] float frequency;
     [SerializeField] float magnitude;
-    [SerializeField] float attackRange;
     public Vector2 direction = Vector2.down;
 
+    [Header("Attack Parameters")]
+    [SerializeField] float attackRange;
+    [SerializeField] float damage;
+    [SerializeField] float damageTimeInterval;
 
     //getters & setters
     public float Speed {get {return speed;} set{speed = value;}}
     public float Frequency {get {return frequency;} set{frequency = value;}}
     public float Magnitude {get {return magnitude;} set{magnitude = value;}}
     public float AttackRange {get {return attackRange;} set{attackRange = value;}}
+    public float Damage {get {return damage;} set{damage = value;}}
+    public float DamageTimeInterval {get {return damageTimeInterval;} set {damageTimeInterval = value;}}
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

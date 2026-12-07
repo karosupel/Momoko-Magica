@@ -99,18 +99,18 @@ public class PlayerStateManager : MonoBehaviour
             Mouse.current.position.ReadValue()
         );
 
-        Collider2D hit = Physics2D.OverlapPoint(mousePosition, enemyLayer);
+        // Collider2D hit = Physics2D.OverlapPoint(mousePosition, enemyLayer);
 
-        if (hit == null)
-            hit = Physics2D.OverlapPoint(mousePosition, LayerMask.GetMask("Ground"));
+        // if (hit == null)
+        //     hit = Physics2D.OverlapPoint(mousePosition, LayerMask.GetMask("Ground"));
 
-        if (hit == null)
-            return;
+        // if (hit == null)
+        //     return;
 
-        Debug.Log($"Hit: {hit.name}, layer: {LayerMask.LayerToName(hit.gameObject.layer)}");
+        // Debug.Log($"Hit: {hit.name}, layer: {LayerMask.LayerToName(hit.gameObject.layer)}");
 
-        if (hit != null)
-        {
+        // if (hit != null)
+        // {
             if(abilityController.IsTargeting)
             {
                 abilityController.selectedAbility.Data.Activate(
@@ -125,7 +125,7 @@ public class PlayerStateManager : MonoBehaviour
             {
                 Attack(context);
             }
-        }
+        //}
     }
 
     public void SwitchState(PlayerBaseState state)

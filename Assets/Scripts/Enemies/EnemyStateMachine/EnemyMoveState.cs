@@ -11,7 +11,6 @@ public class EnemyMoveState : EnemyBaseState
     private RaycastHit2D hit;
     public override void EnterState(EnemyStateManager enemy)
     {
-        Debug.Log("enter move state");
         speed = enemy.Speed;
         frequency = enemy.Frequency;
         magnitude = enemy.Magnitude;
@@ -30,7 +29,6 @@ public class EnemyMoveState : EnemyBaseState
         hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies")); //potem podmienic na attack range
         if(hit)
         {
-            Debug.Log("hit: " + hit.collider.name);
             enemy.SwitchState(enemy.attackState);
         }
     }
