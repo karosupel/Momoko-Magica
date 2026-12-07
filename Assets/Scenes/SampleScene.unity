@@ -788,6 +788,7 @@ MonoBehaviour:
   speed: 0.3
   frequency: 6
   magnitude: 1
+  attackRange: 1.5
   direction: {x: 0, y: -1}
 --- !u!1 &859463505
 GameObject:
