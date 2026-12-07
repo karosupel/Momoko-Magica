@@ -3,7 +3,7 @@ using UnityEngine;
 public class HealthScript : MonoBehaviour
 {
     [SerializeField] private float maxHp = 100;
-    [SerializeField] private float currentHp;
+    [SerializeField] protected float currentHp;
     public float CurrentHp
     {
         get {return currentHp;} 
@@ -15,7 +15,7 @@ public class HealthScript : MonoBehaviour
         currentHp = maxHp;
     }
 
-    public void GetHit(float amount)
+    public virtual void GetHit(float amount)
     {
         currentHp -= amount;
         Debug.Log(gameObject.name + " currenthp: " + currentHp);
