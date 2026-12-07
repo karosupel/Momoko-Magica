@@ -227,7 +227,7 @@ GameObject:
   - component: {fileID: 738076837}
   - component: {fileID: 738076839}
   - component: {fileID: 738076840}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -671,7 +671,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 10
   m_AngularDamping: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
@@ -782,15 +782,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 803851371}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aefef0a8313b76f4b9dd23e1c7fbd7b8, type: 3}
+  m_Script: {fileID: 11500000, guid: 4a328fc633255c94bb3fe06e35e43b9d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseScript
-  schoolLayer:
-    serializedVersion: 2
-    m_Bits: 0
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStateManager
   speed: 0.3
   frequency: 6
   magnitude: 1
+  direction: {x: 0, y: -1}
 --- !u!1 &859463505
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,7 +798,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 859463506}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: AttackPoint
   m_TagString: Untagged
   m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}

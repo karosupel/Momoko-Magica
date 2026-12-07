@@ -111,10 +111,6 @@ public class PlayerStateManager : MonoBehaviour
 
         if (hit != null)
         {
-            //int layer = hit.gameObject.layer;
-            //direction = (hit.gameObject.transform.position - transform.position).normalized;
-            //AdjustAttackPointDirection(direction);
-
             if(abilityController.IsTargeting)
             {
                 abilityController.selectedAbility.Data.Activate(
@@ -128,30 +124,6 @@ public class PlayerStateManager : MonoBehaviour
             else
             {
                 Attack(context);
-                // if (layer == LayerMask.NameToLayer("Ground"))
-                // {
-                //     currentState = moveState;
-                //     moveState.TargetPosition = mousePosition;
-                //     moveState.AttackAfter = false;
-                //     AdjustAttackPointDirection(direction);
-                //     moveState.EnterState(this);
-                // }
-                // else if (layer == LayerMask.NameToLayer("Enemy"))
-                // {
-                //     if(Vector2.Distance(attackPoint.transform.position, hit.gameObject.transform.position) <= attackRange)
-                //     {
-                //         AdjustAttackPointDirection(direction);
-                //         SwitchState(attackState);
-                //     }
-                //     else
-                //     {
-                //         currentState = moveState;
-                //         moveState.TargetPosition = mousePosition;
-                //         moveState.AttackAfter = true;
-                //         AdjustAttackPointDirection(direction);
-                //         moveState.EnterState(this);
-                //     }
-                // }
             }
         }
     }
