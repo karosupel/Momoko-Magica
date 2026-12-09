@@ -1,7 +1,14 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SchoolHealthScript : HealthScript
 {
+    [SerializeField] Slider schoolHpBar;
+    protected new void Start()
+    {
+        base.Start();
+        schoolHpBar.value = maxHp;
+    }
     public override void GetHit(float amount)
     {
         if(currentHp - amount <= 0)
@@ -15,5 +22,6 @@ public class SchoolHealthScript : HealthScript
             currentHp -= amount;
             Debug.Log(gameObject.name + " currenthp: " + currentHp);
         }
+        schoolHpBar.value = currentHp;
     }
 }

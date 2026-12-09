@@ -1435,6 +1435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SchoolHealthScript
   maxHp: 50
   currentHp: 0
+  schoolHpBar: {fileID: 602572477}
 --- !u!1 &2063279539
 GameObject:
   m_ObjectHideFlags: 0
@@ -1655,10 +1656,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1500580934640367334, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
-      propertyPath: damage
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 5941990693286683245, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1818,6 +1815,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2516004547881735961, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
+      propertyPath: playerHpBar
+      value: 
+      objectReference: {fileID: 1712919061}
     - target: {fileID: 2602063904356692954, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.03

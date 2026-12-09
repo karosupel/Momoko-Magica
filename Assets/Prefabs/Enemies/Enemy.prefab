@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 8273162813905821020}
   - component: {fileID: 6975647504655431884}
   - component: {fileID: 1881903812805511854}
-  - component: {fileID: 1456700905231901267}
   - component: {fileID: 1500580934640367334}
+  - component: {fileID: 4840593775723107753}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Untagged
@@ -168,20 +168,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1456700905231901267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8995756477919732789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c1310eb8cd4a024c8f1a06d5910048f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthScript
-  maxHp: 100
-  currentHp: 0
 --- !u!114 &1500580934640367334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,5 +185,19 @@ MonoBehaviour:
   magnitude: 1
   direction: {x: 0, y: -1}
   attackRange: 1.5
-  damage: 1
+  damage: 20
   damageTimeInterval: 2
+--- !u!114 &4840593775723107753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8995756477919732789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d83f6f2ffeee443afb5be542c03530, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
+  maxHp: 100
+  currentHp: 0

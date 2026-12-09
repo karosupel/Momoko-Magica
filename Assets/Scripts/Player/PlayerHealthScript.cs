@@ -1,0 +1,32 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class PlayerHealthScript : HealthScript
+{
+    [SerializeField] Slider playerHpBar;
+    private TextMeshProUGUI hpText;
+
+    protected new void Start()
+    {
+        base.Start();
+        playerHpBar.value = maxHp;
+        hpText = playerHpBar.GetComponentInChildren<TextMeshProUGUI>();
+        hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
+    }
+    public override void GetHit(float amount)
+    {
+        if(currentHp - amount <= 0)
+        {
+            currentHp = 0;
+            Debug.Log("game over");
+            Time.timeScale = 0;
+        }
+        else
+        {
+            currentHp -= amount;
+        }
+        playerHpBar.value = currentHp;
+        hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
+    }
+}
