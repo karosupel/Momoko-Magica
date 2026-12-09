@@ -43,6 +43,6 @@ public class TiaraBoomerangScript : AbilityData
         }
         GameObject tiara = Instantiate(TiaraPrefab, context.player.position, quaternion.identity);
         tiaraScript = tiara.GetComponent<TiaraScript>();
-        tiaraScript.SetStats(context.player, targetPosition, tiaraStats.range, tiaraStats.startSpeed);
+        tiaraScript.SetStats(context.player, targetPosition, tiaraStats.range, tiaraStats.startSpeed, tiaraStats.damage);
     }
 }

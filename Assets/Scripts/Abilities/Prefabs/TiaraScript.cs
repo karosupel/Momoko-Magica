@@ -6,6 +6,8 @@ public class TiaraScript : MonoBehaviour
     public bool comeBack;
     public float speed;
 
+    private float damage;
+
     private Rigidbody2D rb;
     private Transform returnTarget;
     private float range;
@@ -19,8 +21,10 @@ public class TiaraScript : MonoBehaviour
         rb.gravityScale = 0f;
     }
 
-    public void SetStats(Transform player, Vector2 targetPosition, float distance, float startSpeed)
+    public void SetStats(Transform player, Vector2 targetPosition, float distance, float startSpeed, float damage)
     {
+        this.damage = damage;
+        
         if (player == null)
         {
             Debug.LogError("Tiara requires a player target.", this);
@@ -87,5 +91,7 @@ public class TiaraScript : MonoBehaviour
     {
         if (collision.CompareTag("Player") && comeBack)
             Destroy(gameObject);
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+            collision.GetComponent<HealthScript>()?.GetHit(damage);
     }
 }
