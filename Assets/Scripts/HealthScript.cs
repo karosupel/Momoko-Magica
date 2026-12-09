@@ -17,7 +17,23 @@ public class HealthScript : MonoBehaviour
 
     public virtual void GetHit(float amount)
     {
-        currentHp -= amount;
-        Debug.Log(gameObject.name + " currenthp: " + currentHp);
+        if(currentHp - amount <= 0)
+        {
+            currentHp = 0;
+            if(gameObject.layer == LayerMask.NameToLayer("AttackableByEnemies"))
+            {
+                Debug.Log("game over");
+                Time.timeScale = 0;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+        else
+        {
+            currentHp -= amount;
+            Debug.Log(gameObject.name + " currenthp: " + currentHp);
+        }
     }
 }
