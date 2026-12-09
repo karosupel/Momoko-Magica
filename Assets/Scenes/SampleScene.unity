@@ -1691,6 +1691,10 @@ PrefabInstance:
       propertyPath: stunDuration
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4840593775723107753, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+      propertyPath: maxHp
+      value: 60
+      objectReference: {fileID: 0}
     - target: {fileID: 5941990693286683245, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1897,6 +1901,14 @@ PrefabInstance:
     - target: {fileID: 3375596894892299526, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074521372383293682, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
+      propertyPath: damageHeavy
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6074521372383293682, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
+      propertyPath: damageLight
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6074521372383293682, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
       propertyPath: stunHeavyDuration
