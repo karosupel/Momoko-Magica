@@ -1687,6 +1687,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1500580934640367334, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+      propertyPath: stunDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5941990693286683245, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1896,11 +1900,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6074521372383293682, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
       propertyPath: stunHeavyDuration
-      value: 0.2
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 6074521372383293682, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
       propertyPath: stunLightDuration
-      value: 0.1
+      value: 0.05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
