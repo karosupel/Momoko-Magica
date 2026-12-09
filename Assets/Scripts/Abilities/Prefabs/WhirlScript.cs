@@ -9,6 +9,7 @@ public class WhirlScript : MonoBehaviour
     [SerializeField] private float pullAccelerationSlow = 0.1f;
     [SerializeField] private float damage = 1f;
     [SerializeField] private float damageInterval = 0.5f;
+    private float duration = 1f;
 
     private readonly HashSet<Rigidbody2D> enemies = new();
     private float damageTimer = 0.5f;
@@ -17,6 +18,7 @@ public class WhirlScript : MonoBehaviour
     void Awake()
     {
         triggerCollider = GetComponent<CircleCollider2D>();
+        Destroy(gameObject, duration);
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -24,7 +26,10 @@ public class WhirlScript : MonoBehaviour
             return;
 
         if (other.attachedRigidbody != null)
+        {
             enemies.Add(other.attachedRigidbody);
+            other.GetComponent<EnemyStateManager>()?.Stun(duration);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -67,12 +72,13 @@ public class WhirlScript : MonoBehaviour
         }
     }
 
-    public void SetStats(float range, float pullAccelaration, float pullAccelerationRate, float damage, float damageInterval)
+    public void SetStats(float range, float pullAccelaration, float pullAccelerationRate, float damage, float damageInterval, float abilityDuration)
     {
         triggerCollider.radius = range;
         this.pullAcceleration = pullAccelaration;
         this.pullAccelerationSlow = pullAccelerationRate;
         this.damage = damage;
         this.damageInterval = damageInterval;
+        this.duration = abilityDuration;
     }
 }

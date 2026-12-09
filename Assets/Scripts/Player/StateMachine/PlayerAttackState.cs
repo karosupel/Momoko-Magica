@@ -11,6 +11,9 @@ public class PlayerAttackState : PlayerBaseState
     private float attackCooldown = 0.5f;
     private int comboCount;
     private float comboCooldown;
+
+    private float stunLightDuration;
+    private float stunHeavyDuration;
     
     public override void EnterState(PlayerStateManager player)
     {
@@ -23,6 +26,8 @@ public class PlayerAttackState : PlayerBaseState
         attackCooldown = player.AttackCooldown;
         comboCooldown = player.ComboCooldown;
         comboCount = player.ComboCount;
+        stunLightDuration = player.StunLightDuration;
+        stunHeavyDuration = player.StunHeavyDuration;
 
         player.Direction = player.GetCardinalFacingDirection(player.Direction);
         player.AdjustAttackPointDirection(player.Direction);
@@ -75,9 +80,15 @@ public class PlayerAttackState : PlayerBaseState
         foreach (Collider2D enemy in enemies)
         {
             if(comboCount > 2)
+            {
                 enemy.gameObject.GetComponent<HealthScript>().GetHit(damageHeavy);
+                //enemy.gameObject.GetComponent<EnemyStateManager>()?.Stun(stunHeavyDuration);
+            }
             else
+            {
                 enemy.gameObject.GetComponent<HealthScript>().GetHit(damageLight);
+                //enemy.gameObject.GetComponent<EnemyStateManager>()?.Stun(stunLightDuration);
+            }
         }
     }
 

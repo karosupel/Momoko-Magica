@@ -32,6 +32,10 @@ public class EnemyAttackState : EnemyBaseState
                 return;
             }
             hit.collider.gameObject.GetComponent<HealthScript>().GetHit(damage);
+            if(hit.collider.CompareTag("Player"))
+            {
+                //hit.collider.gameObject.GetComponent<PlayerStateManager>()?.Stun(enemy.StunDuration);
+            }
             damageTimer -= damageTimeInterval;
         }
         else

@@ -6,6 +6,7 @@ public class EnemyStateManager : MonoBehaviour
     EnemyBaseState currentState;
     public EnemyMoveState moveState = new EnemyMoveState();
     public EnemyAttackState attackState = new EnemyAttackState();
+    public EnemyStunnedState stunnedState = new EnemyStunnedState();
 
     [Header("Movement Parameters")]
     [SerializeField] float speed;
@@ -17,6 +18,7 @@ public class EnemyStateManager : MonoBehaviour
     [SerializeField] float attackRange;
     [SerializeField] float damage;
     [SerializeField] float damageTimeInterval;
+    [SerializeField] float stunDuration;
 
     //getters & setters
     public float Speed {get {return speed;} set{speed = value;}}
@@ -25,6 +27,8 @@ public class EnemyStateManager : MonoBehaviour
     public float AttackRange {get {return attackRange;} set{attackRange = value;}}
     public float Damage {get {return damage;} set{damage = value;}}
     public float DamageTimeInterval {get {return damageTimeInterval;} set {damageTimeInterval = value;}}
+
+    public float StunDuration {get {return stunDuration;} set {stunDuration = value;}}
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,5 +52,12 @@ public class EnemyStateManager : MonoBehaviour
     {
         currentState = state;
         currentState.EnterState(this);
+    }
+
+    public void Stun(float duration)
+    {
+        stunnedState.previousState = currentState;
+        stunnedState.stunDuration = duration;
+        SwitchState(stunnedState);
     }
 }

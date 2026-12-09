@@ -21,4 +21,5 @@ public class WhirlLevelData : AbilityLevelData
 public class TiaraLevelData : AbilityLevelData
 {
     public float startSpeed;
+    public float stunDuration;
 }

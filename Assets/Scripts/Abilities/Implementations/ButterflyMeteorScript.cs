@@ -13,6 +13,7 @@ public class ButterflyMeteorScript : AbilityData
         foreach (Collider2D enemy in enemies)
         {
             enemy.GetComponent<HealthScript>()?.GetHit(stats.damage);
+            enemy.GetComponent<EnemyStateManager>()?.Stun(stats.duration);
         }
     }
 }

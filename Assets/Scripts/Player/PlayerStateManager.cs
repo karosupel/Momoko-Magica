@@ -7,6 +7,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerIdleState idleState = new PlayerIdleState();
     public PlayerMoveState moveState = new PlayerMoveState();
     public PlayerAttackState attackState = new PlayerAttackState();
+    public PlayerStunnedState stunnedState = new PlayerStunnedState();
     Animator animator;
     public Vector2 direction = Vector2.down;
     private Rigidbody2D rb;
@@ -25,6 +26,8 @@ public class PlayerStateManager : MonoBehaviour
     [SerializeField] private float damageHeavy;
     [SerializeField] private float attackCooldown = 0.5f;
     [SerializeField] private float lastAttackTime = 0f;
+    [SerializeField] private float stunLightDuration;
+    [SerializeField] private float stunHeavyDuration;
 
         [Header("Combo Parameters")]
     [SerializeField] private int comboCount = 1;
@@ -45,6 +48,9 @@ public class PlayerStateManager : MonoBehaviour
     public float LastComboTime { get { return lastComboTime; } set { lastComboTime = value; } }
     public Vector2 Direction { get { return direction; } set { direction = value; } }
 
+    public float StunLightDuration {get{return stunLightDuration;} set {stunLightDuration = value;}}
+    public float StunHeavyDuration{get{return stunHeavyDuration;} set {stunHeavyDuration = value;}}
+
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -62,6 +68,10 @@ public class PlayerStateManager : MonoBehaviour
 
     public void Move(InputAction.CallbackContext context)
     {
+        if(stunnedState.isStunned)
+        {
+            return;
+        }
         if (context.canceled)
         {
             if (!moveState.IsInputMovement)
@@ -82,7 +92,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void Attack(InputAction.CallbackContext context)
     {
-        if (!context.started || moveState.IsMoving || rb.linearVelocity.sqrMagnitude > 0.0001f)
+        if (!context.started || moveState.IsMoving || rb.linearVelocity.sqrMagnitude > 0.0001f || stunnedState.isStunned)
             return;
 
         direction = GetCardinalFacingDirection(direction);
@@ -171,5 +181,12 @@ public class PlayerStateManager : MonoBehaviour
             return new Vector2(Mathf.Sign(inputDirection.x), 0f);
 
         return new Vector2(0f, Mathf.Sign(inputDirection.y));
+    }
+
+    public void Stun(float duration)
+    {
+        stunnedState.previousState = currentState;
+        stunnedState.stunDuration = duration;
+        SwitchState(stunnedState);
     }
 }

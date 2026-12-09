@@ -14,6 +14,7 @@ public class TiaraScript : MonoBehaviour
     private float returnSpeed;
     private float distanceTravelled;
     private Vector2 previousPosition;
+    private float stunDuration;
 
     void Awake()
     {
@@ -21,10 +22,10 @@ public class TiaraScript : MonoBehaviour
         rb.gravityScale = 0f;
     }
 
-    public void SetStats(Transform player, Vector2 targetPosition, float distance, float startSpeed, float damage)
+    public void SetStats(Transform player, Vector2 targetPosition, float distance, float startSpeed, float damage, float stunDuration)
     {
         this.damage = damage;
-        
+
         if (player == null)
         {
             Debug.LogError("Tiara requires a player target.", this);
@@ -47,6 +48,7 @@ public class TiaraScript : MonoBehaviour
         distanceTravelled = 0f;
         previousPosition = rb.position;
         comeBack = false;
+        this.stunDuration = stunDuration;
     }
 
     void FixedUpdate()
@@ -92,6 +94,9 @@ public class TiaraScript : MonoBehaviour
         if (collision.CompareTag("Player") && comeBack)
             Destroy(gameObject);
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
             collision.GetComponent<HealthScript>()?.GetHit(damage);
+            collision.GetComponent<EnemyStateManager>()?.Stun(stunDuration);
+        }
     }
 }
