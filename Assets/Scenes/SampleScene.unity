@@ -648,20 +648,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shooting Enemy
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 6489647640377908180, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+    - target: {fileID: 7447515146241809218, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7447515146241809218, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7447515146241809218, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: shotInterval
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7447515146241809218, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: numberOfProjectiles
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 2065691254428831583, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 977840599}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2080754385}
-    - targetCorrespondingSourceObject: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2080754391}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
 --- !u!1 &851764765
 GameObject:
@@ -804,37 +810,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &977840598
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 977840599}
-  m_Layer: 3
-  m_Name: ShootingPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &977840599
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 977840598}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2080754390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1173123488
 GameObject:
@@ -1721,54 +1696,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2063279539}
   m_CullTransparentMesh: 1
---- !u!1 &2080754384 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
-  m_PrefabInstance: {fileID: 849094409}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2080754385
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2080754384}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ad30ad9bbeeb9941b141eab67c848a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootingEnemyStateManager
-  speed: 0.3
-  frequency: 6
-  magnitude: 1
-  direction: {x: 0, y: -1}
-  attackRange: 1.5
-  damage: 20
-  damageTimeInterval: 2
-  stunDuration: 0
---- !u!4 &2080754390 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2065691254428831583, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
-  m_PrefabInstance: {fileID: 849094409}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2080754391
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2080754384}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6587b153c12cfa94e882b9d94425a6fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootingScript
-  projectilePrefab: {fileID: 6612560670790964735, guid: 82aec4abe3a180449b7808ce8933cbb3, type: 3}
-  firePoint: {fileID: 977840599}
-  shotInterval: 2
-  numberOfProjectiles: 0
-  damage: 0
-  speed: 0
 --- !u!1 &2083827594
 GameObject:
   m_ObjectHideFlags: 0

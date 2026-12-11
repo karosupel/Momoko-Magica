@@ -29,7 +29,7 @@ public class EnemyMoveState : EnemyBaseState
         hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies")); //potem podmienic na attack range
         if(hit)
         {
-            enemy.SwitchState(enemy.attackState);
+            enemy.SwitchState(enemy.AttackState);
         }
     }
 }

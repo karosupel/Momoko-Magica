@@ -5,7 +5,7 @@ public class EnemyStateManager : MonoBehaviour
 {
     EnemyBaseState currentState;
     public EnemyMoveState moveState = new EnemyMoveState();
-    public EnemyAttackState attackState = new EnemyAttackState();
+    public virtual EnemyBaseState AttackState { get; } = new EnemyAttackState();
     public EnemyStunnedState stunnedState = new EnemyStunnedState();
 
     [Header("Movement Parameters")]
@@ -31,7 +31,7 @@ public class EnemyStateManager : MonoBehaviour
     public float StunDuration {get {return stunDuration;} set {stunDuration = value;}}
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         currentState = moveState;
         currentState.EnterState(this);
