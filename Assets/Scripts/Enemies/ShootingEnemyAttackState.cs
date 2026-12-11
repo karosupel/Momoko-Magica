@@ -10,7 +10,6 @@ public class ShootingEnemyAttackState : EnemyBaseState
     private RaycastHit2D hit;
     public override void EnterState(EnemyStateManager enemy)
     {
-        Debug.Log("TO DZIALA WOHOOO");
         attackRange = enemy.AttackRange;
         direction = enemy.direction;
         damage = enemy.Damage;
@@ -27,17 +26,16 @@ public class ShootingEnemyAttackState : EnemyBaseState
         hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
         if(hit)
         {
-            damageTimer += Time.fixedDeltaTime;
-            if(damageTimer < damageTimeInterval)
+            if(hit.collider.gameObject.CompareTag("School"))
             {
-                return;
+                damageTimer += Time.fixedDeltaTime;
+                if(damageTimer < damageTimeInterval)
+                {
+                    return;
+                }
+                hit.collider.gameObject.GetComponent<HealthScript>().GetHit(damage);
+                damageTimer -= damageTimeInterval;
             }
-            hit.collider.gameObject.GetComponent<HealthScript>().GetHit(damage);
-            if(hit.collider.CompareTag("Player"))
-            {
-                //hit.collider.gameObject.GetComponent<PlayerStateManager>()?.Stun(enemy.StunDuration);
-            }
-            damageTimer -= damageTimeInterval;
         }
         else
         {
