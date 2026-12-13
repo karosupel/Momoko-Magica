@@ -8,6 +8,7 @@ public class EnemyAttackState : EnemyBaseState
     private float attackRange;
     private Vector2 direction;
     private RaycastHit2D hit;
+    private Rigidbody2D rb;
     public override void EnterState(EnemyStateManager enemy)
     {
         attackRange = enemy.AttackRange;
@@ -15,6 +16,8 @@ public class EnemyAttackState : EnemyBaseState
         damage = enemy.Damage;
         damageTimeInterval = enemy.DamageTimeInterval;
         damageTimer = 0;
+        rb = enemy.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = Vector2.zero;
     }
     public override void UpdateState(EnemyStateManager enemy)
     {
@@ -23,8 +26,9 @@ public class EnemyAttackState : EnemyBaseState
 
     public override void FixedUpdateState(EnemyStateManager enemy)
     {
-        hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
-        if(hit)
+        rb.linearVelocity = Vector2.zero;
+        hit = RaycastAttackCone(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
+        if(hit.collider != null)
         {
             damageTimer += Time.fixedDeltaTime;
             if(damageTimer < damageTimeInterval)

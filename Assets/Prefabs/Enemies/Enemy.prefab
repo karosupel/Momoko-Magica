@@ -152,7 +152,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -187,6 +187,7 @@ MonoBehaviour:
   attackRange: 1.5
   damage: 20
   damageTimeInterval: 2
+  stunDuration: 0
 --- !u!114 &4840593775723107753
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyMoveState : EnemyBaseState
@@ -8,7 +9,7 @@ public class EnemyMoveState : EnemyBaseState
     private float attackRange;
     private Vector2 direction;
     public Rigidbody2D rb;
-    private RaycastHit2D hit;
+    private bool hit;
     public override void EnterState(EnemyStateManager enemy)
     {
         speed = enemy.Speed;
@@ -26,7 +27,7 @@ public class EnemyMoveState : EnemyBaseState
     public override void FixedUpdateState(EnemyStateManager enemy)
     {
         rb.linearVelocity = magnitude * Mathf.Ceil(Mathf.Sin(frequency * Time.time)) * direction * speed;
-        hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies")); //potem podmienic na attack range
+        hit = RaycastAttackCone(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies")).collider != null;
         if(hit)
         {
             enemy.SwitchState(enemy.AttackState);

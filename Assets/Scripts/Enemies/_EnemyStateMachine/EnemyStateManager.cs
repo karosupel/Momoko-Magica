@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class EnemyStateManager : MonoBehaviour
 {
+    public const float AttackConeHalfAngle = 30f;
+
     EnemyBaseState currentState;
     public EnemyMoveState moveState = new EnemyMoveState();
     public virtual EnemyBaseState AttackState { get; } = new EnemyAttackState();
@@ -60,5 +62,14 @@ public class EnemyStateManager : MonoBehaviour
         stunnedState.previousState = currentState;
         stunnedState.stunDuration = duration;
         SwitchState(stunnedState);
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Vector3 rayDirection = ((Vector3)direction).normalized;
+        Gizmos.DrawLine(transform.position, transform.position + rayDirection * attackRange);
+        Gizmos.DrawLine(transform.position, transform.position + Quaternion.AngleAxis(AttackConeHalfAngle, Vector3.forward) * rayDirection * attackRange);
+        Gizmos.DrawLine(transform.position, transform.position + Quaternion.AngleAxis(-AttackConeHalfAngle, Vector3.forward) * rayDirection * attackRange);
     }
 }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 public class PlayerHealthScript : HealthScript
 {
@@ -28,5 +29,13 @@ public class PlayerHealthScript : HealthScript
         }
         playerHpBar.value = currentHp;
         hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            GetHit(other.GetComponent<EnemyStateManager>().Damage);
+        }
     }
 }
