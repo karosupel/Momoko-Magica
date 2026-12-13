@@ -66,12 +66,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1500580934640367334, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+    - {fileID: 4840593775723107753, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6097790036816388808}
+    - targetCorrespondingSourceObject: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8247746170912335826}
   m_SourcePrefab: {fileID: 100100000, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
 --- !u!1 &460178759235972420 stripped
 GameObject:
@@ -90,3 +94,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd1ee0a152bdf994cbeb3a24151fa99e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarrierEnemyStateManager
+  speed: 0.3
+  frequency: 6
+  magnitude: 1
+  direction: {x: 0, y: -1}
+  attackRange: 1.5
+  damage: 20
+  damageTimeInterval: 2
+  stunDuration: 0
+  barrier_placements: -1
+  barrierPrefab: {fileID: 5276078493895526742, guid: 90b22c207a2ae614c953cc0cbdd5e7b5, type: 3}
+--- !u!114 &8247746170912335826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 460178759235972420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fd164014cb2eb04382f2e448faa0ca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarrierEnemyHealthScript
+  maxHp: 100
+  currentHp: 0
+  barrierMaxHp: 20
