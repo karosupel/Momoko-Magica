@@ -20,7 +20,7 @@ public class FireballScript : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.layer == LayerMask.NameToLayer("Enemies"))
+        if(collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
             return;
     
         if(collision.gameObject.CompareTag("Player"))

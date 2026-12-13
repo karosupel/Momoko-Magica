@@ -21,6 +21,7 @@ public class EnemyStateManager : MonoBehaviour
     [SerializeField] float stunDuration;
 
     //getters & setters
+    public EnemyBaseState CurrentState {get {return currentState;} set{currentState = value;}}
     public float Speed {get {return speed;} set{speed = value;}}
     public float Frequency {get {return frequency;} set{frequency = value;}}
     public float Magnitude {get {return magnitude;} set{magnitude = value;}}

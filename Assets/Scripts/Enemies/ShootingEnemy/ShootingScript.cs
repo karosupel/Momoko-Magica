@@ -13,10 +13,16 @@ public class ShootingScript : MonoBehaviour
 
     [SerializeField] private int numberOfProjectiles;
     [SerializeField] float damage;
-    [SerializeField] float speed;
+    [SerializeField] float speed = 5f;
 
     private void Start()
     {
+        if (speed <= 0f)
+        {
+            Debug.LogError("Shooting projectile speed must be greater than zero.", this);
+            return;
+        }
+
         StartCoroutine(ShootLoop());
     }
 

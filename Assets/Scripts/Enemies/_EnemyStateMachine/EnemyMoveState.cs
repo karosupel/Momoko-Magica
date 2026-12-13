@@ -7,7 +7,7 @@ public class EnemyMoveState : EnemyBaseState
     private float magnitude;
     private float attackRange;
     private Vector2 direction;
-    private Rigidbody2D rb;
+    public Rigidbody2D rb;
     private RaycastHit2D hit;
     public override void EnterState(EnemyStateManager enemy)
     {
