@@ -884,6 +884,14 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6097790036816388808, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
+      propertyPath: barrierPrefab
+      value: 
+      objectReference: {fileID: 5276078493895526742, guid: 90b22c207a2ae614c953cc0cbdd5e7b5, type: 3}
+    - target: {fileID: 6097790036816388808, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
+      propertyPath: barrier_placements
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6097790036816388808, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
       propertyPath: damageTimeInterval
       value: 2
       objectReference: {fileID: 0}
