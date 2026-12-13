@@ -14,6 +14,7 @@ public class EnemyStateManager : MonoBehaviour
     [SerializeField] float speed;
     [SerializeField] float frequency;
     [SerializeField] float magnitude;
+    [SerializeField] float enemyStopDistance = 0.5f; 
     public Vector2 direction = Vector2.down;
 
     [Header("Attack Parameters")]
@@ -27,6 +28,7 @@ public class EnemyStateManager : MonoBehaviour
     public float Speed {get {return speed;} set{speed = value;}}
     public float Frequency {get {return frequency;} set{frequency = value;}}
     public float Magnitude {get {return magnitude;} set{magnitude = value;}}
+    public float EnemyStopDistance {get {return enemyStopDistance;} set{enemyStopDistance = value;}}
     public float AttackRange {get {return attackRange;} set{attackRange = value;}}
     public float Damage {get {return damage;} set{damage = value;}}
     public float DamageTimeInterval {get {return damageTimeInterval;} set {damageTimeInterval = value;}}
