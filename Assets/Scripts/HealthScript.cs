@@ -1,5 +1,15 @@
 using UnityEngine;
 
+public struct DamageInfo
+{
+    public Vector2 HitDirection;
+
+    public DamageInfo(Vector2 hitDirection)
+    {
+        HitDirection = hitDirection;
+    }
+}
+
 public class HealthScript : MonoBehaviour
 {
     [SerializeField] protected float maxHp = 100;
@@ -15,7 +25,7 @@ public class HealthScript : MonoBehaviour
         currentHp = maxHp;
     }
 
-    public virtual void GetHit(float amount)
+    public virtual void GetHit(float amount, DamageInfo? damageInfo = null)
     {
         
     }

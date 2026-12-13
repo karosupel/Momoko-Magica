@@ -95,7 +95,8 @@ public class TiaraScript : MonoBehaviour
             Destroy(gameObject);
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
-            collision.GetComponent<HealthScript>()?.GetHit(damage);
+            Vector2 hitDirection = (Vector2)transform.position - (Vector2)collision.transform.position;
+            collision.GetComponent<HealthScript>()?.GetHit(damage, new DamageInfo(hitDirection));
             collision.GetComponent<EnemyStateManager>()?.Stun(stunDuration);
         }
     }

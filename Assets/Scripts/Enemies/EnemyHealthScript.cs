@@ -6,7 +6,7 @@ public class EnemyHealthScript : HealthScript
     {
         base.Start();
     }
-    public override void GetHit(float amount)
+    public override void GetHit(float amount, DamageInfo? damageInfo = null)
     {
         if(currentHp - amount <= 0)
         {

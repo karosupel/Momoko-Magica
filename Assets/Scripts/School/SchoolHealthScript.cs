@@ -9,7 +9,7 @@ public class SchoolHealthScript : HealthScript
         base.Start();
         schoolHpBar.value = maxHp;
     }
-    public override void GetHit(float amount)
+    public override void GetHit(float amount, DamageInfo? damageInfo = null)
     {
         if(currentHp - amount <= 0)
         {

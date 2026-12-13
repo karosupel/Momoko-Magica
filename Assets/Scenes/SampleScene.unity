@@ -198,6 +198,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &187945389 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 460178759235972420, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
+  m_PrefabInstance: {fileID: 916143534}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &187945396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187945389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fd164014cb2eb04382f2e448faa0ca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarrierEnemyHealthScript
+  maxHp: 100
+  currentHp: 0
+  barrierMaxHp: 20
 --- !u!1 &463056312
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,10 +915,14 @@ PrefabInstance:
       propertyPath: damageTimeInterval
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4150212854300204248, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 460178759235972420, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 187945396}
   m_SourcePrefab: {fileID: 100100000, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
 --- !u!1 &1173123488
 GameObject:

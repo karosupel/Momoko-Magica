@@ -56,7 +56,7 @@ public class PlayerAttackState : PlayerBaseState
         player.LastAttackTime = Time.time;
         player.LastComboTime = Time.time;
 
-        AttackEnemies();
+        AttackEnemies(player);
 
         animator.SetFloat("InputX", player.Direction.x);
         animator.SetFloat("InputY", player.Direction.y);
@@ -74,21 +74,14 @@ public class PlayerAttackState : PlayerBaseState
         
     }
 
-    private void AttackEnemies()
+    private void AttackEnemies(PlayerStateManager player)
     {
         Collider2D[] enemies = Physics2D.OverlapCircleAll(new Vector2(attackPoint.transform.position.x, attackPoint.transform.position.y), attackRange, enemyLayer);
         foreach (Collider2D enemy in enemies)
         {
-            if(comboCount > 2)
-            {
-                enemy.gameObject.GetComponent<HealthScript>().GetHit(damageHeavy);
-                //enemy.gameObject.GetComponent<EnemyStateManager>()?.Stun(stunHeavyDuration);
-            }
-            else
-            {
-                enemy.gameObject.GetComponent<HealthScript>().GetHit(damageLight);
-                //enemy.gameObject.GetComponent<EnemyStateManager>()?.Stun(stunLightDuration);
-            }
+            float damage = comboCount > 2 ? damageHeavy : damageLight;
+            Vector2 hitDirection = (Vector2)player.transform.position - (Vector2)enemy.transform.position;
+            enemy.gameObject.GetComponent<HealthScript>().GetHit(damage, new DamageInfo(hitDirection));
         }
     }
 

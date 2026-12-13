@@ -68,7 +68,10 @@ public class WhirlScript : MonoBehaviour
         foreach (Rigidbody2D enemy in enemies)
         {
             if (enemy != null && enemy.TryGetComponent(out HealthScript health))
-                health.GetHit(damage);
+            {
+                Vector2 hitDirection = (Vector2)transform.position - enemy.worldCenterOfMass;
+                health.GetHit(damage, new DamageInfo(hitDirection));
+            }
         }
     }
 

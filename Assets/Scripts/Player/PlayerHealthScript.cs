@@ -14,7 +14,7 @@ public class PlayerHealthScript : HealthScript
         hpText = playerHpBar.GetComponentInChildren<TextMeshProUGUI>();
         hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
     }
-    public override void GetHit(float amount)
+    public override void GetHit(float amount, DamageInfo? damageInfo = null)
     {
         if(currentHp - amount <= 0)
         {
