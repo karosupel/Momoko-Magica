@@ -1069,6 +1069,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManagerScript
   player: {fileID: 1993047570}
+  waveDatabase: {fileID: 11400000, guid: fd7dbbc4e5402ab45b4b0f1e5e757034, type: 2}
+  YstartPosition: 3
 --- !u!1 &1692824404
 GameObject:
   m_ObjectHideFlags: 0
