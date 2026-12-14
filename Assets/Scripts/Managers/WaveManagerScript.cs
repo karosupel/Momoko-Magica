@@ -1,5 +1,21 @@
 using UnityEngine;
 
+public class Wave
+{
+    private int id;
+    public int ID {get{return id;}}
+    int numberOfLines;
+    Line[] lines;
+
+    public bool isBigWave;
+}
+
+public struct Line
+{
+    public int id;
+    public int numberOfEnemyInLines;
+}
+
 public class WaveManagerScript : MonoBehaviour
 {
     public static WaveManagerScript Instance {get; private set; }
