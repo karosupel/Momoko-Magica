@@ -10,12 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81e9facf37ce08a4aa022c2d6a8db084, type: 3}
-  m_Name: Wave
+  m_Name: LV1_Wave1
   m_EditorClassIdentifier: Assembly-CSharp::Wave
   lines:
-  - lineNumber: 1
-    lineXposition: 0
-    distanceBetween: 2
+  - lineXposition: -3
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+    - numberInLine: 1
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+  - lineXposition: 0
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 1
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+  - lineXposition: 3
+    distanceBetween: 1.5
     EnemiesToSpawnData:
     - numberInLine: 0
       enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}

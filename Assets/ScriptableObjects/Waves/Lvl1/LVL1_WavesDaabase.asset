@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67d1a2b624c5f074495928f2f46dd0e7, type: 3}
-  m_Name: WavesDaabase
+  m_Name: LVL1_WavesDaabase
   m_EditorClassIdentifier: Assembly-CSharp::WaveDatabase
   waves:
   - {fileID: 11400000, guid: 62bcf333cdf49514dba11522de491898, type: 2}
