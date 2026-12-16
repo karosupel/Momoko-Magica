@@ -9,6 +9,12 @@ public class WaveManagerScript : MonoBehaviour
     [SerializeField] WaveDatabase waveDatabase;
 
     [SerializeField] float YstartPosition;
+    [SerializeField] Camera mainCamera;
+
+    [Header("Walls")]
+    [SerializeField] GameObject walls;
+    WallsManager wallsManager;
+    [SerializeField] float distanceFromCenter;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -18,6 +24,8 @@ public class WaveManagerScript : MonoBehaviour
         }
 
         Instance = this;
+
+        wallsManager = walls.GetComponent<WallsManager>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,6 +47,10 @@ public class WaveManagerScript : MonoBehaviour
     private IEnumerator SpawnWave()
     {
         Wave wave = waveDatabase.waves[0];
+        if(wave.isBigWave)
+        {
+            yield return StartCoroutine(wallsManager.MoveWalls(distanceFromCenter));
+        }
         foreach (Line line in wave.lines)
         {
             if (line.EnemiesToSpawnData == null)
@@ -68,5 +80,15 @@ public class WaveManagerScript : MonoBehaviour
             }
         }
         yield return new WaitForSeconds(wave.spawningCooldown);
+    }
+
+    public void CameraZoom()
+    {
+        
+    }
+
+    public void CameraBackToNormal()
+    {
+        
     }
 }
