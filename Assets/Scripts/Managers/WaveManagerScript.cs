@@ -47,10 +47,13 @@ public class WaveManagerScript : MonoBehaviour
     private IEnumerator SpawnWave()
     {
         Wave wave = waveDatabase.waves[0];
+        float? zoomAmount = wave.NeedCameraZoom ? wave.CameraZoomAmount : (float?)null;
+
         if(wave.isBigWave)
         {
-            yield return StartCoroutine(wallsManager.MoveWalls(distanceFromCenter));
+            yield return StartCoroutine(wallsManager.MoveWalls(distanceFromCenter, zoomAmount));
         }
+
         foreach (Line line in wave.lines)
         {
             if (line.EnemiesToSpawnData == null)
@@ -82,13 +85,4 @@ public class WaveManagerScript : MonoBehaviour
         yield return new WaitForSeconds(wave.spawningCooldown);
     }
 
-    public void CameraZoom()
-    {
-        
-    }
-
-    public void CameraBackToNormal()
-    {
-        
-    }
 }

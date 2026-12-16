@@ -35,3 +35,5 @@ MonoBehaviour:
   isBigWave: 1
   spawningCooldown: 2
   maxNumberOfPlaces: 2
+  NeedCameraZoom: 1
+  CameraZoomAmount: 0.2

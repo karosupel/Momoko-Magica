@@ -28,4 +28,6 @@ public class Wave : ScriptableObject
     public bool isBigWave;
     public float spawningCooldown;
     public int maxNumberOfPlaces; //maks numer przeciwników jakie może być na linii w tej falii
+    public bool NeedCameraZoom;
+    public float CameraZoomAmount; //later write this as a custom editor !!!
 }
