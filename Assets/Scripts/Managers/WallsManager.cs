@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class WallsManager : MonoBehaviour
 {
-    public Transform center;
-    public Transform wall_1;
-    public Transform wall_2;
+    Transform center;
+    Transform wall_1;
+    Transform wall_2;
     Rigidbody2D wall_1_rb;
     Rigidbody2D wall_2_rb;
     public float wallSpeed = 2f;
