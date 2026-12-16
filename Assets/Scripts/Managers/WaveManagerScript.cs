@@ -39,16 +39,32 @@ public class WaveManagerScript : MonoBehaviour
     private IEnumerator SpawnWave()
     {
         Wave wave = waveDatabase.waves[0];
-        for(int i=0; i<wave.maxNumberOfPlaces; i++)
+        foreach (Line line in wave.lines)
         {
-            foreach (Line line in wave.lines)
+            if (line.EnemiesToSpawnData == null)
             {
-                EnemiesToSpawnData enemiesToSpawnData = line.EnemiesToSpawnData[i];
-                if(enemiesToSpawnData.numberInLine == i)
+                continue;
+            }
+
+            foreach (EnemiesToSpawnData enemiesToSpawnData in line.EnemiesToSpawnData)
+            {
+                if (enemiesToSpawnData == null)
                 {
-                    Vector3 enemyPos = new Vector3(line.lineXposition, YstartPosition + line.distanceBetween * i, 0f);
-                    Instantiate(enemiesToSpawnData.enemyPrefab,enemyPos,Quaternion.identity);
+                    continue;
                 }
+
+                int positionInLine = enemiesToSpawnData.numberInLine;
+                if (positionInLine < 0 || positionInLine >= wave.maxNumberOfPlaces)
+                {
+                    Debug.LogWarning($"Enemy position {positionInLine} is outside the configured wave range.", this);
+                    continue;
+                }
+
+                Vector3 enemyPos = new Vector3(
+                    line.lineXposition,
+                    YstartPosition + line.distanceBetween * positionInLine,
+                    0f);
+                Instantiate(enemiesToSpawnData.enemyPrefab, enemyPos, Quaternion.identity);
             }
         }
         yield return new WaitForSeconds(wave.spawningCooldown);

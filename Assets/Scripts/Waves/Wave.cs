@@ -4,7 +4,6 @@ using UnityEngine;
 [Serializable]
 public class Line
 {
-    public int lineNumber;
     public float lineXposition;
     public float distanceBetween;
     public EnemiesToSpawnData[] EnemiesToSpawnData;
@@ -28,5 +27,5 @@ public class Wave : ScriptableObject
     public Line[] lines;
     public bool isBigWave;
     public float spawningCooldown;
-    public int maxNumberOfPlaces; //maximum number of places that the loop has to go through
+    public int maxNumberOfPlaces; //maks numer przeciwników jakie może być na linii w tej falii
 }
