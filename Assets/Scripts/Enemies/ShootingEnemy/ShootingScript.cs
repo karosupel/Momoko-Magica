@@ -5,15 +5,33 @@ using UnityEngine;
 
 public class ShootingScript : MonoBehaviour
 {
-    [SerializeField] private GameObject projectilePrefab;
+    private GameObject projectilePrefab;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private float shotInterval = 2f;
+    private float shotInterval = 2f;
 
     [Header("Projectiles Parameters")]
 
-    [SerializeField] private int numberOfProjectiles;
-    [SerializeField] float damage;
-    [SerializeField] float speed = 5f;
+    private int numberOfProjectiles;
+    private float damage;
+    private float speed = 5f;
+
+    public void Configure(ShootingEnemyStats stats)
+    {
+        if (stats == null)
+        {
+            Debug.LogError("ShootingScript requires ShootingEnemyStats.", this);
+            return;
+        }
+
+        projectilePrefab = stats.projectilePrefab;
+        shotInterval = stats.shotInterval;
+        numberOfProjectiles = stats.numberOfProjectiles;
+        damage = stats.projectileDamage;
+        speed = stats.projectileSpeed;
+
+        if (speed <= 0f)
+            Debug.LogError("Shooting projectile speed must be greater than zero.", this);
+    }
 
     private void Start()
     {

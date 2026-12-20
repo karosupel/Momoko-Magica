@@ -180,6 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a328fc633255c94bb3fe06e35e43b9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateManager
+  baseEnemyStats: {fileID: 11400000, guid: 3c6195d8fe865de4ab696af8639b0148, type: 2}
   speed: 0.3
   frequency: 6
   magnitude: 1

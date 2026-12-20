@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BarrierEnemyHealthScript : EnemyHealthScript
 {
-    [SerializeField] private float barrierMaxHp = 20f;
+    private float barrierMaxHp;
 
     private readonly Dictionary<Barrier, float> barrierHp = new Dictionary<Barrier, float>();
     private BarrierEnemyStateManager barrierStateManager;
@@ -14,6 +14,11 @@ public class BarrierEnemyHealthScript : EnemyHealthScript
         barrierStateManager = GetComponent<BarrierEnemyStateManager>();
         if (barrierStateManager == null)
             Debug.LogError("BarrierEnemyHealthScript requires a BarrierEnemyStateManager.", this);
+
+        if (barrierStateManager.enemyStats is BarrierEnemyStats stats)
+            barrierMaxHp = stats.barrierMaxHp;
+        else
+            Debug.LogError("BarrierEnemyHealthScript requires BarrierEnemyStats.", this);
     }
 
     public override void GetHit(float amount, DamageInfo? damageInfo = null)

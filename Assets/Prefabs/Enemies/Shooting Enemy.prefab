@@ -132,6 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ad30ad9bbeeb9941b141eab67c848a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootingEnemyStateManager
+  baseEnemyStats: {fileID: 11400000, guid: 8e30c2b68b458254d85634cd956bcdd9, type: 2}
   speed: 0.3
   frequency: 6
   magnitude: 1
@@ -141,6 +142,7 @@ MonoBehaviour:
   damage: 20
   damageTimeInterval: 2
   stunDuration: 0
+  shootingEnemyStats: {fileID: 0}
 --- !u!114 &7447515146241809218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,9 +155,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6587b153c12cfa94e882b9d94425a6fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootingScript
-  projectilePrefab: {fileID: 6612560670790964735, guid: 82aec4abe3a180449b7808ce8933cbb3, type: 3}
   firePoint: {fileID: 7445418337656322212}
-  shotInterval: 3
-  numberOfProjectiles: 1
-  damage: 1
-  speed: 1

@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd1ee0a152bdf994cbeb3a24151fa99e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarrierEnemyStateManager
+  baseEnemyStats: {fileID: 11400000, guid: 9a21eb81c3e510f41ae81637ca66916a, type: 2}
   speed: 0.3
   frequency: 6
   magnitude: 1
@@ -107,6 +108,7 @@ MonoBehaviour:
   damage: 20
   damageTimeInterval: 2
   stunDuration: 0
+  barrierEnemyStats: {fileID: 0}
   barrier_placements: -1
   barrierPrefab: {fileID: 5276078493895526742, guid: 90b22c207a2ae614c953cc0cbdd5e7b5, type: 3}
 --- !u!114 &8247746170912335826
@@ -123,4 +125,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BarrierEnemyHealthScript
   maxHp: 100
   currentHp: 0
-  barrierMaxHp: 20

@@ -4,7 +4,8 @@ using UnityEngine;
 public class EnemyStateManager : MonoBehaviour
 {
     public const float AttackConeHalfAngle = 30f;
-
+    [SerializeField] private EnemyStatistics baseEnemyStats;
+    public virtual EnemyStatistics enemyStats => baseEnemyStats;
     EnemyBaseState currentState;
     public EnemyMoveState moveState = new EnemyMoveState();
     public virtual EnemyBaseState AttackState { get; } = new EnemyAttackState();
@@ -38,8 +39,23 @@ public class EnemyStateManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
+        if (enemyStats == null)
+        {
+            Debug.LogError($"{GetType().Name} requires enemy statistics.", this);
+            return;
+        }
+
         currentState = moveState;
         currentState.EnterState(this);
+        speed = enemyStats.speed;
+        frequency = enemyStats.frequency;
+        magnitude = enemyStats.magnitude;
+        enemyStopDistance = enemyStats.enemyStopDistance;
+        attackRange = enemyStats.attackRange;
+        damage = enemyStats.damage;
+        damageTimeInterval = enemyStats.damageTimeInterval;
+        stunDuration = enemyStats.stunDuration;
+        
     }
 
     // Update is called once per frame

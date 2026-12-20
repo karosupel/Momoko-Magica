@@ -13,6 +13,8 @@ public enum Barrier
 
 public class BarrierEnemyStateManager : EnemyStateManager
 {
+    [SerializeField] private BarrierEnemyStats barrierEnemyStats;
+    public override EnemyStatistics enemyStats => barrierEnemyStats;
     public Barrier barrier_placements;
     private readonly Barrier[] directions =
     {
@@ -27,6 +29,16 @@ public class BarrierEnemyStateManager : EnemyStateManager
     protected override void Start()
     {
         base.Start();
+
+        if (barrierEnemyStats == null)
+        {
+            Debug.LogError("BarrierEnemyStateManager requires BarrierEnemyStats.", this);
+            return;
+        }
+
+        barrier_placements = barrierEnemyStats.barrier_placements;
+        barrierPrefab = barrierEnemyStats.barrierPrefab;
+
         foreach (Barrier direction in directions)
         {
             if ((barrier_placements & direction) != 0)
