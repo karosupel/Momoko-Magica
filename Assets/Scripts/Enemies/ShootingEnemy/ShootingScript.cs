@@ -22,8 +22,6 @@ public class ShootingScript : MonoBehaviour
             Debug.LogError("Shooting projectile speed must be greater than zero.", this);
             return;
         }
-
-        StartCoroutine(ShootLoop());
     }
 
     private IEnumerator ShootLoop()
@@ -35,4 +33,14 @@ public class ShootingScript : MonoBehaviour
             yield return new WaitForSeconds(shotInterval);
         }
     }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.CompareTag("ShootTrigger"))
+        {
+            StartCoroutine(ShootLoop());
+        }
+    }
+
+    
 }

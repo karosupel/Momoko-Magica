@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +12,7 @@ public class WaveManagerScript : MonoBehaviour
 
     [SerializeField] float YstartPosition;
     [SerializeField] Camera mainCamera;
+    private readonly List<GameObject> activeEnemies = new List<GameObject>();
 
     [Header("Walls")]
     [SerializeField] GameObject walls;
@@ -30,7 +33,7 @@ public class WaveManagerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartCoroutine(SpawnWave());
+        StartCoroutine(SpawningLoop());
     }
 
     // Update is called once per frame
@@ -44,9 +47,17 @@ public class WaveManagerScript : MonoBehaviour
         return new Vector2(player.transform.position.x, player.transform.position.y);
     }
 
-    private IEnumerator SpawnWave()
+    private IEnumerator SpawningLoop()
     {
-        Wave wave = waveDatabase.waves[0];
+        foreach(Wave wave in waveDatabase.waves)
+        {
+            yield return StartCoroutine(SpawnWave(wave));
+            yield return new WaitUntil(() => CheckIfActiveEnemies(activeEnemies));
+        }
+    }
+
+    private IEnumerator SpawnWave(Wave wave)
+    {
         float? zoomAmount = wave.NeedCameraZoom ? wave.CameraZoomAmount : (float?)null;
 
         if(wave.isBigWave)
@@ -79,10 +90,17 @@ public class WaveManagerScript : MonoBehaviour
                     line.lineXposition,
                     YstartPosition + line.distanceBetween * positionInLine,
                     0f);
-                Instantiate(enemiesToSpawnData.enemyPrefab, enemyPos, Quaternion.identity);
+                GameObject enemy = Instantiate(enemiesToSpawnData.enemyPrefab, enemyPos, Quaternion.identity);
+                activeEnemies.Add(enemy);
             }
         }
         yield return new WaitForSeconds(wave.spawningCooldown);
+    }
+
+    bool CheckIfActiveEnemies(List<GameObject> enemies)
+    {
+        enemies.RemoveAll(enemy => enemy == null);
+        return enemies.Count == 0;
     }
 
 }

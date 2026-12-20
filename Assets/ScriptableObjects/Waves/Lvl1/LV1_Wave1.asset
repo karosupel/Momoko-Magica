@@ -32,8 +32,8 @@ MonoBehaviour:
       enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
     - numberInLine: 1
       enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
-  isBigWave: 1
+  isBigWave: 0
   spawningCooldown: 2
   maxNumberOfPlaces: 2
-  NeedCameraZoom: 1
+  NeedCameraZoom: 0
   CameraZoomAmount: 0.2
