@@ -12,9 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81e9facf37ce08a4aa022c2d6a8db084, type: 3}
   m_Name: LVL1_Wave3
   m_EditorClassIdentifier: Assembly-CSharp::Wave
-  lines: []
+  lines:
+  - lineXposition: -2.5
+    distanceBetween: 1
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 460178759235972420, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
+  - lineXposition: 0
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+  - lineXposition: 2.5
+    distanceBetween: 1
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 460178759235972420, guid: 571bf41c98748214ab8ff54ed1bded8e, type: 3}
   isBigWave: 0
-  spawningCooldown: 0
-  maxNumberOfPlaces: 0
+  spawningCooldown: 2
+  maxNumberOfPlaces: 1
   NeedCameraZoom: 0
   CameraZoomAmount: 0
