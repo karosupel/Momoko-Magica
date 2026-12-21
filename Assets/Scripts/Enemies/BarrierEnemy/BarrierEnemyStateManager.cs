@@ -14,6 +14,7 @@ public enum Barrier
 public class BarrierEnemyStateManager : EnemyStateManager
 {
     [SerializeField] private BarrierEnemyStats barrierEnemyStats;
+    [SerializeField] private BarrierPlacements barrierPlacementsStats;
     public override EnemyStatistics enemyStats => barrierEnemyStats;
     public Barrier barrier_placements;
     private readonly Barrier[] directions =
@@ -24,19 +25,19 @@ public class BarrierEnemyStateManager : EnemyStateManager
         Barrier.Right
     };
     private readonly Dictionary<Barrier, GameObject> spawnedBarriers = new Dictionary<Barrier, GameObject>();
-    public GameObject barrierPrefab;
+    private GameObject barrierPrefab;
 
     protected override void Start()
     {
         base.Start();
 
-        if (barrierEnemyStats == null)
+        if (barrierEnemyStats == null || barrierPlacementsStats == null)
         {
-            Debug.LogError("BarrierEnemyStateManager requires BarrierEnemyStats.", this);
+            Debug.LogError("BarrierEnemyStateManager requires BarrierEnemyStats and barrier Placements", this);
             return;
         }
 
-        barrier_placements = barrierEnemyStats.barrier_placements;
+        barrier_placements = barrierPlacementsStats.barrier_placements;
         barrierPrefab = barrierEnemyStats.barrierPrefab;
 
         foreach (Barrier direction in directions)

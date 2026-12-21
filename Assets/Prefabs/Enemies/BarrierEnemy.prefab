@@ -108,9 +108,9 @@ MonoBehaviour:
   damage: 20
   damageTimeInterval: 2
   stunDuration: 0
-  barrierEnemyStats: {fileID: 0}
+  barrierEnemyStats: {fileID: 11400000, guid: 9a21eb81c3e510f41ae81637ca66916a, type: 2}
+  barrierPlacementsStats: {fileID: 11400000, guid: 745a27c6ae0b22f43bcac4e86e0ca039, type: 2}
   barrier_placements: -1
-  barrierPrefab: {fileID: 5276078493895526742, guid: 90b22c207a2ae614c953cc0cbdd5e7b5, type: 3}
 --- !u!114 &8247746170912335826
 MonoBehaviour:
   m_ObjectHideFlags: 0

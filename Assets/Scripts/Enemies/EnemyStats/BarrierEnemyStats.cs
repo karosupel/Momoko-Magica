@@ -5,7 +5,6 @@ using UnityEngine;
 )]
 public class BarrierEnemyStats : EnemyStatistics
 {
-    public Barrier barrier_placements;
     public GameObject barrierPrefab;
     public float barrierMaxHp;
 }

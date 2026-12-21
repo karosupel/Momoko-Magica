@@ -142,7 +142,7 @@ MonoBehaviour:
   damage: 20
   damageTimeInterval: 2
   stunDuration: 0
-  shootingEnemyStats: {fileID: 0}
+  shootingEnemyStats: {fileID: 11400000, guid: 8e30c2b68b458254d85634cd956bcdd9, type: 2}
 --- !u!114 &7447515146241809218
 MonoBehaviour:
   m_ObjectHideFlags: 0
