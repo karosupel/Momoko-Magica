@@ -12,6 +12,8 @@ public class StackedEnemyScript : MonoBehaviour
     EnemyHealthScript enemyHealthScript;
     EnemyStateManager enemyStateManager;
 
+    public event Action<Vector3> Died;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -64,6 +66,7 @@ public class StackedEnemyScript : MonoBehaviour
 
     void DestroyStack()
     {
+        Died?.Invoke(down_enemy.transform.position);
         Destroy(gameObject);
     }
 }

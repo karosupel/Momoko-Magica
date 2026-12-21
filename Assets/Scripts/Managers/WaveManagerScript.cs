@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -18,6 +19,10 @@ public class WaveManagerScript : MonoBehaviour
     [SerializeField] GameObject walls;
     WallsManager wallsManager;
     [SerializeField] float distanceFromCenter;
+
+    [Header("Orbs")]
+    [SerializeField] List<GameObject> orbs;
+    [SerializeField, Range(0f, 1f)] float spawnRate; //prawdopodobieństwo (0-1)
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -91,6 +96,18 @@ public class WaveManagerScript : MonoBehaviour
                     YstartPosition + line.distanceBetween * positionInLine,
                     0f);
                 GameObject enemy = Instantiate(enemiesToSpawnData.enemyPrefab, enemyPos, Quaternion.identity);
+                if (enemy.TryGetComponent(out StackedEnemyScript stackedEnemy))
+                {
+                    stackedEnemy.Died += SpawnOrb;
+                }
+                else if (enemy.TryGetComponent(out EnemyHealthScript enemyHealth))
+                {
+                    enemyHealth.Died += () => SpawnOrb(enemy.transform.position);
+                }
+                else
+                {
+                    Debug.LogError($"Spawned enemy '{enemy.name}' has no death event component.", enemy);
+                }
                 activeEnemies.Add(enemy);
             }
         }
@@ -101,6 +118,29 @@ public class WaveManagerScript : MonoBehaviour
     {
         enemies.RemoveAll(enemy => enemy == null);
         return enemies.Count == 0;
+    }
+
+    void SpawnOrb(Vector3 position)
+    {
+        if (spawnRate <= 0f || (spawnRate < 1f && UnityEngine.Random.value >= spawnRate))
+        {
+            return;
+        }
+
+        if (orbs == null || orbs.Count == 0)
+        {
+            Debug.LogError("No orb prefabs are configured in WaveManagerScript.", this);
+            return;
+        }
+
+        GameObject orbPrefab = orbs[UnityEngine.Random.Range(0, orbs.Count)];
+        if (orbPrefab == null)
+        {
+            Debug.LogError("The selected orb prefab is not assigned.", this);
+            return;
+        }
+
+        Instantiate(orbPrefab, position, Quaternion.identity);
     }
 
 }

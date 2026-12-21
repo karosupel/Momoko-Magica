@@ -24,7 +24,7 @@ MonoBehaviour:
     - rid: 5268780032869007436
       type: {class: AbilityLevelData, ns: , asm: Assembly-CSharp}
       data:
-        damage: 1
+        damage: 50
         range: 1
-        cooldown: 1
+        cooldown: 5
         duration: 1

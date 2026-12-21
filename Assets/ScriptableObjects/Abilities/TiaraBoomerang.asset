@@ -25,8 +25,9 @@ MonoBehaviour:
     - rid: 5268780032869007442
       type: {class: TiaraLevelData, ns: , asm: Assembly-CSharp}
       data:
-        damage: 1
-        range: 5
-        cooldown: 1
+        damage: 30
+        range: 15
+        cooldown: 5
         duration: 1
         startSpeed: 3
+        stunDuration: 0

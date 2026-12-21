@@ -38,4 +38,18 @@ public class PlayerHealthScript : HealthScript
             GetHit(other.GetComponent<EnemyStateManager>().Damage);
         }
     }
+
+    public void Heal(float amount)
+    {
+        if(currentHp + amount >= maxHp)
+        {
+            currentHp = maxHp;
+        }
+        else
+        {
+            currentHp += amount;
+        }
+        playerHpBar.value = currentHp;
+        hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
+    }
 }
