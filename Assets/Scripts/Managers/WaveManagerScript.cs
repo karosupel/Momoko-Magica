@@ -22,7 +22,7 @@ public class WaveManagerScript : MonoBehaviour
 
     [Header("Orbs")]
     [SerializeField] List<GameObject> orbs;
-    [SerializeField, Range(0f, 1f)] float spawnRate; //prawdopodobieństwo (0-1)
+    private float spawnRate; //prawdopodobieństwo (0-1)
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -122,11 +122,6 @@ public class WaveManagerScript : MonoBehaviour
 
     void SpawnOrb(Vector3 position)
     {
-        if (spawnRate <= 0f || (spawnRate < 1f && UnityEngine.Random.value >= spawnRate))
-        {
-            return;
-        }
-
         if (orbs == null || orbs.Count == 0)
         {
             Debug.LogError("No orb prefabs are configured in WaveManagerScript.", this);
@@ -134,6 +129,11 @@ public class WaveManagerScript : MonoBehaviour
         }
 
         GameObject orbPrefab = orbs[UnityEngine.Random.Range(0, orbs.Count)];
+        spawnRate = orbPrefab.GetComponent<PickableScript>().SpawnRate;
+        if (spawnRate <= 0f || (spawnRate < 1f && UnityEngine.Random.value >= spawnRate))
+        {
+            return;
+        }
         if (orbPrefab == null)
         {
             Debug.LogError("The selected orb prefab is not assigned.", this);

@@ -4,12 +4,12 @@ public class HealOrbScript : PickableScript
 {
     public HealOrbStats stats;
     private float healAmount;
-    private float spawnRate;
+
+    public override float SpawnRate => stats != null ? stats.spawnRate : 0f;
 
     void Start()
     {
-        healAmount = stats.healAmount;
-        spawnRate = stats.spawnRate;
+        healAmount = stats != null ? stats.healAmount : 0f;
     }
 
     public override void PickUp(GameObject player)

@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e631738d733cdbe46b1349082ad8d2c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealOrbScript
-  healAmount: 20
+  stats: {fileID: 11400000, guid: cc8b307d595b61745ad703a5be7a2b70, type: 2}
 --- !u!50 &4640314820347033744
 Rigidbody2D:
   serializedVersion: 5
