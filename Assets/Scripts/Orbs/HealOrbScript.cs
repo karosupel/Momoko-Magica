@@ -2,7 +2,15 @@ using UnityEngine;
 
 public class HealOrbScript : PickableScript
 {
-    public int healAmount;
+    public HealOrbStats stats;
+    private float healAmount;
+    private float spawnRate;
+
+    void Start()
+    {
+        healAmount = stats.healAmount;
+        spawnRate = stats.spawnRate;
+    }
 
     public override void PickUp(GameObject player)
     {
