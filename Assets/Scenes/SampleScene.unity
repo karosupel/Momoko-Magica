@@ -421,7 +421,7 @@ Transform:
   m_GameObject: {fileID: 359551470}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.49, z: 0}
+  m_LocalPosition: {x: 0, y: 3.36, z: 0}
   m_LocalScale: {x: 10.69, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1480,7 +1480,7 @@ MonoBehaviour:
   distanceFromCenter: 5
   orbs:
   - {fileID: 6152903967241569644, guid: d0fbbe82f69eb5344acff60a307d385d, type: 3}
-  spawnRate: 0.5
+  - {fileID: 7315525028834265959, guid: d94e07b0b2fe4514190fdcd3e1848671, type: 3}
 --- !u!1 &1496733285
 GameObject:
   m_ObjectHideFlags: 0
