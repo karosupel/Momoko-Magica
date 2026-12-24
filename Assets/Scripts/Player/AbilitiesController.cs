@@ -30,6 +30,18 @@ public class AbilityController : MonoBehaviour
         abilities[index] = new AbilityInstance(data);
     }
 
+    public bool TryUpgradeAbility(int index)
+    {
+        if (index < 0 || index >= abilities.Length)
+            return false;
+
+        AbilityInstance ability = abilities[index];
+        if (ability == null)
+            return false;
+
+        return ability.LevelUp();
+    }
+
     public void ResetAbilities()
     {
         foreach (var ability in abilities)

@@ -821,6 +821,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 487760957}
+  - component: {fileID: 487760958}
   m_Layer: 5
   m_Name: Card1
   m_TagString: Untagged
@@ -849,6 +850,19 @@ RectTransform:
   m_AnchoredPosition: {x: 482, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &487760958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 487760956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48fb112b7fccd984484773761f8c5c6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardScript
+  abilityIndex: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1481,7 +1495,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1038244224
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2020,6 +2034,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1648273142}
+  - component: {fileID: 1648273143}
   m_Layer: 0
   m_Name: LevelUpManager
   m_TagString: Untagged
@@ -2042,6 +2057,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1648273143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648273141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d830360db8ac5e74f927956bb6adc338, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
+  levelUpPanel: {fileID: 1038244223}
+  abilityController: {fileID: 1993047573}
 --- !u!1 &1692824404
 GameObject:
   m_ObjectHideFlags: 0
@@ -2473,8 +2502,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerXPScript
   currentXP: 0
   playerLevel: 1
-  baseXPRequired: 6
+  baseXPRequired: 2
   xpIncreasePerLevel: 0
+--- !u!114 &1993047573 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1477136227807652041, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
+  m_PrefabInstance: {fileID: 8071156058532684037}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993047570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49c94764e034a9c48940c19a8c9cc5a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityController
 --- !u!1 &2063279539
 GameObject:
   m_ObjectHideFlags: 0
