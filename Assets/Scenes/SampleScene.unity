@@ -2064,6 +2064,22 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3375596894892299526, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
   m_PrefabInstance: {fileID: 8071156058532684037}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1993047571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993047570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c71034fa057dc84438481c235b0ac310, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerXPScript
+  currentXP: 0
+  playerLevel: 1
+  baseXPRequired: 6
+  xpIncreasePerLevel: 0
 --- !u!1 &2063279539
 GameObject:
   m_ObjectHideFlags: 0
@@ -2453,7 +2469,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3375596894892299526, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1993047571}
   m_SourcePrefab: {fileID: 100100000, guid: de491aabfa9f8604a844216b67f525ed, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

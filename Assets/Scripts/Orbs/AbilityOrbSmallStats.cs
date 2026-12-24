@@ -5,6 +5,6 @@ using UnityEngine;
 )]
 public class AbilityOrbSmallStats : ScriptableObject
 {
-    public float abilityLevelAmount;
+    public int abilityLevelAmount;
     public float spawnRate;
 }

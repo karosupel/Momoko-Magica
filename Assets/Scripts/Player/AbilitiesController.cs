@@ -12,8 +12,6 @@ public class AbilityController : MonoBehaviour
     public AbilityVisual abilityVisual;
 
     private AbilityContext context;
-    private int abilityLevel; 
-    public int AbilityLevel {get {return abilityLevel;}}
 
     private void Awake()
     {
