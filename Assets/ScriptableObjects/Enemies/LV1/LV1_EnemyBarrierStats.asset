@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f070281b7d3a41c4fb0f4c339efb8a7f, type: 3}
+  m_Name: LV1_EnemyBarrierStats
+  m_EditorClassIdentifier: Assembly-CSharp::BarrierEnemyStats
+  speed: 0.3
+  frequency: 6
+  magnitude: 1
+  enemyStopDistance: 0.1
+  attackRange: 1.5
+  damage: 20
+  damageTimeInterval: 2
+  stunDuration: 0
+  barrier_placements: -1
+  barrierPrefab: {fileID: 5276078493895526742, guid: 90b22c207a2ae614c953cc0cbdd5e7b5, type: 3}
+  barrierMaxHp: 20

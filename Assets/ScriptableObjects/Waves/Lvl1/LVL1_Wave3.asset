@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81e9facf37ce08a4aa022c2d6a8db084, type: 3}
+  m_Name: LVL1_Wave3
+  m_EditorClassIdentifier: Assembly-CSharp::Wave
+  lines:
+  - lineXposition: -2.5
+    distanceBetween: 1
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 4043842242416280126, guid: daff83fd8d4016045a1f4c06e58478d2, type: 3}
+  - lineXposition: 0
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+  - lineXposition: 2.5
+    distanceBetween: 1
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 4043842242416280126, guid: 2db2342137d76fb4f83715b4bc303942, type: 3}
+  isBigWave: 0
+  spawningCooldown: 2
+  maxNumberOfPlaces: 1
+  NeedCameraZoom: 0
+  CameraZoomAmount: 0

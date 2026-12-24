@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81e9facf37ce08a4aa022c2d6a8db084, type: 3}
+  m_Name: LV1_Wave1
+  m_EditorClassIdentifier: Assembly-CSharp::Wave
+  lines:
+  - lineXposition: -3
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+    - numberInLine: 1
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+  - lineXposition: 0
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 1
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+  - lineXposition: 3
+    distanceBetween: 1.5
+    EnemiesToSpawnData:
+    - numberInLine: 0
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+    - numberInLine: 1
+      enemyPrefab: {fileID: 8995756477919732789, guid: 9a1c7fd4a067efb43885e516ab46737b, type: 3}
+  isBigWave: 0
+  spawningCooldown: 2
+  maxNumberOfPlaces: 2
+  NeedCameraZoom: 0
+  CameraZoomAmount: 0.2

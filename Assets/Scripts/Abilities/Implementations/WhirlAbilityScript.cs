@@ -47,6 +47,6 @@ public class WhirlAbilityScript : AbilityData
         GameObject whirl = Instantiate(whirlPrefab, targetPosition, Quaternion.identity);
         whirl.transform.localScale = new Vector3(whirlStats.range, whirlStats.range, whirlStats.range);
         whirlScript = whirl.GetComponent<WhirlScript>();
-        whirlScript.SetStats(whirlStats.range, whirlStats.pullAcceleration, whirlStats.pullAccelerationRate, whirlStats.damage, whirlStats.damageInterval);
+        whirlScript.SetStats(whirlStats.range, whirlStats.pullAcceleration, whirlStats.pullAccelerationRate, whirlStats.damage, whirlStats.damageInterval, whirlStats.duration);
     }
 }

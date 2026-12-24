@@ -11,6 +11,9 @@ public class PlayerAttackState : PlayerBaseState
     private float attackCooldown = 0.5f;
     private int comboCount;
     private float comboCooldown;
+
+    private float stunLightDuration;
+    private float stunHeavyDuration;
     
     public override void EnterState(PlayerStateManager player)
     {
@@ -23,6 +26,8 @@ public class PlayerAttackState : PlayerBaseState
         attackCooldown = player.AttackCooldown;
         comboCooldown = player.ComboCooldown;
         comboCount = player.ComboCount;
+        stunLightDuration = player.StunLightDuration;
+        stunHeavyDuration = player.StunHeavyDuration;
 
         player.Direction = player.GetCardinalFacingDirection(player.Direction);
         player.AdjustAttackPointDirection(player.Direction);
@@ -51,7 +56,7 @@ public class PlayerAttackState : PlayerBaseState
         player.LastAttackTime = Time.time;
         player.LastComboTime = Time.time;
 
-        AttackEnemies();
+        AttackEnemies(player);
 
         animator.SetFloat("InputX", player.Direction.x);
         animator.SetFloat("InputY", player.Direction.y);
@@ -69,15 +74,14 @@ public class PlayerAttackState : PlayerBaseState
         
     }
 
-    private void AttackEnemies()
+    private void AttackEnemies(PlayerStateManager player)
     {
         Collider2D[] enemies = Physics2D.OverlapCircleAll(new Vector2(attackPoint.transform.position.x, attackPoint.transform.position.y), attackRange, enemyLayer);
         foreach (Collider2D enemy in enemies)
         {
-            if(comboCount > 2)
-                enemy.gameObject.GetComponent<HealthScript>().GetHit(damageHeavy);
-            else
-                enemy.gameObject.GetComponent<HealthScript>().GetHit(damageLight);
+            float damage = comboCount > 2 ? damageHeavy : damageLight;
+            Vector2 hitDirection = (Vector2)player.transform.position - (Vector2)enemy.transform.position;
+            enemy.gameObject.GetComponent<HealthScript>().GetHit(damage, new DamageInfo(hitDirection));
         }
     }
 
