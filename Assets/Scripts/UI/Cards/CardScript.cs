@@ -8,9 +8,10 @@ public class CardScript : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private TextMeshProUGUI descriptionText;
+    [SerializeField] private Image iconImage;
 
-    public UpgradeOffer Offer { get; private set; }
-    public Action<UpgradeOffer> UpgradeSelected;
+    public CardStats Card { get; private set; }
+    public Action<CardStats> CardSelected;
 
     private void Awake()
     {
@@ -39,20 +40,25 @@ public class CardScript : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    public void SetOffer(UpgradeOffer offer)
+    public void SetCard(CardStats card)
     {
-        Offer = offer;
+        Card = card;
 
         if (titleText != null)
-            titleText.text = offer == null ? string.Empty : offer.Title;
+            titleText.text = card == null ? string.Empty : card.cardName;
 
         if (descriptionText != null)
-            descriptionText.text = offer == null ? string.Empty : offer.Description;
+            descriptionText.text = card == null ? string.Empty : card.description;
+
+        if (iconImage != null)
+            iconImage.sprite = card == null ? null : card.icon;
+
+        gameObject.SetActive(card != null);
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (Offer != null)
-            UpgradeSelected?.Invoke(Offer);
+        if (Card != null)
+            CardSelected?.Invoke(Card);
     }
 }

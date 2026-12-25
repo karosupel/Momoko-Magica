@@ -2,22 +2,16 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class UpgradeOffer
-{
-    public int AbilityIndex;
-    public AbilityModifierType ModifierType;
-    public float Value;
-    public string Title;
-    public string Description;
-}
-
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private GameObject levelUpPanel;
     [SerializeField] private AbilityController abilityController;
+    [SerializeField] private CardDatabase cardDatabase;
 
     private PlayerXPScript playerExperience;
     private CardScript[] upgradeCards;
+    private readonly Dictionary<CardStats, int> cardStacks =
+        new Dictionary<CardStats, int>();
 
     private int pendingLevelUps = 0;
 
@@ -64,47 +58,25 @@ public class LevelManager : MonoBehaviour
         if (upgradeCards == null || upgradeCards.Length == 0)
             return;
 
-        UpgradeOffer[] offers = GenerateUpgradeOffers();
+        CardStats[] cards = GenerateCards();
         for (int i = 0; i < upgradeCards.Length; i++)
         {
-            if (i < offers.Length)
-                upgradeCards[i].SetOffer(offers[i]);
+            if (i < cards.Length)
+                upgradeCards[i].SetCard(cards[i]);
             else
-                upgradeCards[i].SetOffer(null);
+                upgradeCards[i].SetCard(null);
         }
     }
 
-    private UpgradeOffer[] GenerateUpgradeOffers()
+    private CardStats[] GenerateCards()
     {
-        List<UpgradeOffer> pool = new List<UpgradeOffer>();
-
-        for (int abilityIndex = 0; abilityIndex < abilityController.abilities.Length; abilityIndex++)
+        List<CardStats> pool = new List<CardStats>();
+        if (cardDatabase != null)
         {
-            AbilityInstance ability = abilityController.abilities[abilityIndex];
-            if (ability == null)
-                continue;
-
-            pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.DamagePercent, 15f,
-                "Większe obrażenia", "+15% obrażeń"));
-            pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.RangePercent, 15f,
-                "Większy zasięg", "+15% zasięgu"));
-            pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.CooldownPercent, 10f,
-                "Krótki cooldown", "-10% czasu odnowienia"));
-
-            if (ability.Data is TiaraBoomerangScript)
-            {
-                pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.ProjectileCount, 1f,
-                    "Druga tiara", "+1 pocisk"));
-                pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.WallRicochet, 1f,
-                    "Odskok od ścian", "+1 odbicie"));
-            }
-            else if (ability.Data is WhirlAbilityScript)
-            {
-                pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.DurationPercent, 20f,
-                    "Dłuższy wir", "+20% czasu działania"));
-                pool.Add(CreateOffer(abilityIndex, ability, AbilityModifierType.PullStrengthPercent, 20f,
-                    "Silniejsze przyciąganie", "+20% siły przyciągania"));
-            }
+            AddAvailableCards(pool, cardDatabase.baseCards);
+            AddAvailableCards(pool, cardDatabase.meteorCards);
+            AddAvailableCards(pool, cardDatabase.tiaraCards);
+            AddAvailableCards(pool, cardDatabase.whirlCards);
         }
 
         for (int i = pool.Count - 1; i > 0; i--)
@@ -114,30 +86,31 @@ public class LevelManager : MonoBehaviour
         }
 
         int offerCount = Mathf.Min(upgradeCards.Length, pool.Count);
-        UpgradeOffer[] offers = new UpgradeOffer[offerCount];
+        CardStats[] cards = new CardStats[offerCount];
         for (int i = 0; i < offerCount; i++)
-            offers[i] = pool[i];
+            cards[i] = pool[i];
 
-        return offers;
+        return cards;
     }
 
-    private UpgradeOffer CreateOffer(
-        int abilityIndex,
-        AbilityInstance ability,
-        AbilityModifierType modifierType,
-        float value,
-        string title,
-        string description)
+    private void AddAvailableCards<T>(List<CardStats> pool, T[] cards)
+        where T : CardStats
     {
-        string abilityName = ability.Data.abilityName;
-        return new UpgradeOffer
+        if (cards == null)
+            return;
+
+        foreach (T card in cards)
         {
-            AbilityIndex = abilityIndex,
-            ModifierType = modifierType,
-            Value = value,
-            Title = title,
-            Description = $"{abilityName}: {description}"
-        };
+            if (card == null)
+                continue;
+
+            int stacks = cardStacks.TryGetValue(card, out int value) ? value : 0;
+            if (stacks >= card.maxStacks)
+                continue;
+
+            if (card.IsAvailable(abilityController))
+                pool.Add(card);
+        }
     }
 
     private void SubscribeToUpgradeCards()
@@ -146,8 +119,8 @@ public class LevelManager : MonoBehaviour
 
         foreach (CardScript card in upgradeCards)
         {
-            card.UpgradeSelected -= SelectUpgrade;
-            card.UpgradeSelected += SelectUpgrade;
+            card.CardSelected -= SelectUpgrade;
+            card.CardSelected += SelectUpgrade;
         }
     }
 
@@ -159,21 +132,21 @@ public class LevelManager : MonoBehaviour
         foreach (CardScript card in upgradeCards)
         {
             if (card != null)
-                card.UpgradeSelected -= SelectUpgrade;
+                card.CardSelected -= SelectUpgrade;
         }
     }
 
-    public void SelectUpgrade(UpgradeOffer offer)
+    public void SelectUpgrade(CardStats card)
     {
-        if (offer == null ||
+        if (card == null ||
             abilityController == null ||
-            !abilityController.TryApplyUpgrade(
-                offer.AbilityIndex,
-                offer.ModifierType,
-                offer.Value))
+            !card.TryApply(abilityController))
         {
             return;
         }
+
+        int stacks = cardStacks.TryGetValue(card, out int value) ? value : 0;
+        cardStacks[card] = stacks + 1;
 
         pendingLevelUps--;
 

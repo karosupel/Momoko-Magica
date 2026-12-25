@@ -1079,6 +1079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardScript
   titleText: {fileID: 550691196}
   descriptionText: {fileID: 1337305759}
+  iconImage: {fileID: 0}
 --- !u!1 &495073547
 GameObject:
   m_ObjectHideFlags: 0
@@ -2633,6 +2634,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardScript
   titleText: {fileID: 74296067}
   descriptionText: {fileID: 495073549}
+  iconImage: {fileID: 0}
 --- !u!1 &1648273141
 GameObject:
   m_ObjectHideFlags: 0
@@ -2679,6 +2681,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   levelUpPanel: {fileID: 1038244223}
   abilityController: {fileID: 1993047573}
+  cardDatabase: {fileID: 11400000, guid: 07322e61e9257124087b7cf69610f9bf, type: 2}
 --- !u!1 &1692824404
 GameObject:
   m_ObjectHideFlags: 0
@@ -3739,6 +3742,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardScript
   titleText: {fileID: 2030833503}
   descriptionText: {fileID: 1865528989}
+  iconImage: {fileID: 0}
 --- !u!1001 &5464690037195661215
 PrefabInstance:
   m_ObjectHideFlags: 0
