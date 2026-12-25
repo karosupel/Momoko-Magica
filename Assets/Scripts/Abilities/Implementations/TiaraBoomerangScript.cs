@@ -41,8 +41,24 @@ public class TiaraBoomerangScript : AbilityData
             Debug.LogError("Requires tiara level data");
             return;
         }
-        GameObject tiara = Instantiate(TiaraPrefab, context.player.position, quaternion.identity);
-        tiaraScript = tiara.GetComponent<TiaraScript>();
-        tiaraScript.SetStats(context.player, targetPosition, tiaraStats.range, tiaraStats.startSpeed, tiaraStats.damage, tiaraStats.stunDuration);
+        int projectileCount = Mathf.Max(1, tiaraStats.projectileCount);
+        for (int i = 0; i < projectileCount; i++)
+        {
+            float angle = projectileCount == 1
+                ? 0f
+                : Mathf.Lerp(-15f, 15f, (float)i / (projectileCount - 1));
+
+            GameObject tiara = Instantiate(TiaraPrefab, context.player.position, quaternion.identity);
+            tiaraScript = tiara.GetComponent<TiaraScript>();
+            tiaraScript.SetStats(
+                context.player,
+                targetPosition,
+                tiaraStats.range,
+                tiaraStats.startSpeed,
+                tiaraStats.damage,
+                tiaraStats.stunDuration,
+                angle,
+                tiaraStats.wallRicochetCount);
+        }
     }
 }

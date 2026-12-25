@@ -42,6 +42,19 @@ public class AbilityController : MonoBehaviour
         return ability.LevelUp();
     }
 
+    public bool TryApplyUpgrade(int abilityIndex, AbilityModifierType modifierType, float value)
+    {
+        if (abilityIndex < 0 || abilityIndex >= abilities.Length)
+            return false;
+
+        AbilityInstance ability = abilities[abilityIndex];
+        if (ability == null)
+            return false;
+
+        ability.AddModifier(modifierType, value);
+        return true;
+    }
+
     public void ResetAbilities()
     {
         foreach (var ability in abilities)

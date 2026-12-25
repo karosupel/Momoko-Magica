@@ -18,7 +18,6 @@ public class WhirlScript : MonoBehaviour
     void Awake()
     {
         triggerCollider = GetComponent<CircleCollider2D>();
-        Destroy(gameObject, duration);
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -83,5 +82,6 @@ public class WhirlScript : MonoBehaviour
         this.damage = damage;
         this.damageInterval = damageInterval;
         this.duration = abilityDuration;
+        Destroy(gameObject, duration);
     }
 }
