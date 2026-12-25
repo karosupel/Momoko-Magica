@@ -17,6 +17,6 @@ MonoBehaviour:
   icon: {fileID: 0}
   maxStacks: 2
   modifierType: 4
-  modifierValue: 2
+  modifierValue: 1
   playerModifierType: 0
   playerModifierValue: 0
