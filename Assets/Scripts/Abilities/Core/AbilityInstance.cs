@@ -8,6 +8,22 @@ public class AbilityInstance
     public int Level { get; private set; } = 1;
     public bool IsMaxLevel => Level >= Data.levels.Length;
 
+    private float cooldownEndTime;
+    private float cooldownDuration;
+
+    public bool IsReady => Time.time >= cooldownEndTime;
+    public float RemainingCooldown => Mathf.Max(0f, cooldownEndTime - Time.time);
+    public float CooldownProgress
+    {
+        get
+        {
+            if (cooldownDuration <= 0f)
+                return 1f;
+
+            return Mathf.Clamp01(1f - RemainingCooldown / cooldownDuration);
+        }
+    }
+
     public IReadOnlyDictionary<AbilityModifierType, float> Modifiers => modifiers;
     private readonly Dictionary<AbilityModifierType, float> modifiers =
         new Dictionary<AbilityModifierType, float>();
@@ -75,9 +91,26 @@ public class AbilityInstance
         return true;
     }
 
+    public bool TryActivate(
+        AbilityContext context,
+        Vector2 targetPosition,
+        GameObject abilityVisualPrefab)
+    {
+        if (!IsReady)
+            return false;
+
+        AbilityLevelData stats = CurrentStats;
+        Data.Activate(context, stats, targetPosition, abilityVisualPrefab);
+        cooldownDuration = Mathf.Max(0f, stats.cooldown);
+        cooldownEndTime = Time.time + cooldownDuration;
+        return true;
+    }
+
     public void ResetLevel()
     {
         Level = 1;
         modifiers.Clear();
+        cooldownEndTime = 0f;
+        cooldownDuration = 0f;
     }
 }

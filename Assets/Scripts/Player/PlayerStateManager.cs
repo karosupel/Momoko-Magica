@@ -123,13 +123,7 @@ public class PlayerStateManager : MonoBehaviour
         // {
             if(abilityController.IsTargeting)
             {
-                abilityController.selectedAbility.Data.Activate(
-                    new AbilityContext(gameObject),
-                    abilityController.selectedAbility.CurrentStats,
-                    mousePosition,
-                    abilityController.abilityVisual.gameObject
-                );
-                abilityController.UnselectAbility();
+                abilityController.TryActivateSelected(mousePosition);
             }
             else
             {
