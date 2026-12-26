@@ -6,6 +6,8 @@ public class FireballScript : MonoBehaviour
     public Vector2 direction;
     public float speed;
     public float damage;
+
+    public float angle;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,10 +33,12 @@ public class FireballScript : MonoBehaviour
         Destroy(gameObject,5f); //niszczy po 5 sekundach, potem podmienic zeby sie niszczyl od scian rowniez, ale jeszcze nie mam scian oops
     }
 
-    public void SetStats(Vector2 playerLocation, float speed, float damage)
+    public void SetStats(Vector2 playerLocation, float speed, float damage, float angle)
     {
-        direction = playerLocation - new Vector2(transform.position.x, transform.position.y);
         this.speed = speed;
         this.damage = damage;
+        this.angle = angle;
+        direction = playerLocation - new Vector2(transform.position.x, transform.position.y);
+        direction = Quaternion.Euler(0f, 0f, angle) * direction;
     }
 }
