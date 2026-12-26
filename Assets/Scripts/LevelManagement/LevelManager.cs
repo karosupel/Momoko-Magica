@@ -1,13 +1,17 @@
 
 using UnityEngine;
+using System.Collections.Generic;
 
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private GameObject levelUpPanel;
     [SerializeField] private AbilityController abilityController;
+    [SerializeField] private CardDatabase cardDatabase;
 
     private PlayerXPScript playerExperience;
     private CardScript[] upgradeCards;
+    private readonly Dictionary<CardStats, int> cardStacks =
+        new Dictionary<CardStats, int>();
 
     private int pendingLevelUps = 0;
 
@@ -45,7 +49,68 @@ public class LevelManager : MonoBehaviour
     private void ShowLevelUpPanel()
     {
         Time.timeScale = 0f;
+        DisplayUpgradeOffers();
         levelUpPanel.SetActive(true);
+    }
+
+    private void DisplayUpgradeOffers()
+    {
+        if (upgradeCards == null || upgradeCards.Length == 0)
+            return;
+
+        CardStats[] cards = GenerateCards();
+        for (int i = 0; i < upgradeCards.Length; i++)
+        {
+            if (i < cards.Length)
+                upgradeCards[i].SetCard(cards[i]);
+            else
+                upgradeCards[i].SetCard(null);
+        }
+    }
+
+    private CardStats[] GenerateCards()
+    {
+        List<CardStats> pool = new List<CardStats>();
+        if (cardDatabase != null)
+        {
+            AddAvailableCards(pool, cardDatabase.baseCards);
+            AddAvailableCards(pool, cardDatabase.meteorCards);
+            AddAvailableCards(pool, cardDatabase.tiaraCards);
+            AddAvailableCards(pool, cardDatabase.whirlCards);
+        }
+
+        for (int i = pool.Count - 1; i > 0; i--)
+        {
+            int randomIndex = Random.Range(0, i + 1);
+            (pool[i], pool[randomIndex]) = (pool[randomIndex], pool[i]);
+        }
+
+        int offerCount = Mathf.Min(upgradeCards.Length, pool.Count);
+        CardStats[] cards = new CardStats[offerCount];
+        for (int i = 0; i < offerCount; i++)
+            cards[i] = pool[i];
+
+        return cards;
+    }
+
+    private void AddAvailableCards<T>(List<CardStats> pool, T[] cards)
+        where T : CardStats
+    {
+        if (cards == null)
+            return;
+
+        foreach (T card in cards)
+        {
+            if (card == null)
+                continue;
+
+            int stacks = cardStacks.TryGetValue(card, out int value) ? value : 0;
+            if (stacks >= card.maxStacks)
+                continue;
+
+            if (card.IsAvailable(abilityController))
+                pool.Add(card);
+        }
     }
 
     private void SubscribeToUpgradeCards()
@@ -54,8 +119,8 @@ public class LevelManager : MonoBehaviour
 
         foreach (CardScript card in upgradeCards)
         {
-            card.UpgradeSelected -= SelectUpgrade;
-            card.UpgradeSelected += SelectUpgrade;
+            card.CardSelected -= SelectUpgrade;
+            card.CardSelected += SelectUpgrade;
         }
     }
 
@@ -67,18 +132,22 @@ public class LevelManager : MonoBehaviour
         foreach (CardScript card in upgradeCards)
         {
             if (card != null)
-                card.UpgradeSelected -= SelectUpgrade;
+                card.CardSelected -= SelectUpgrade;
         }
     }
 
-    public void SelectUpgrade(int abilityIndex)
+    public void SelectUpgrade(CardStats card)
     {
-        if (abilityController == null ||
-            !abilityController.TryUpgradeAbility(abilityIndex))
+        if (card == null ||
+            abilityController == null ||
+            !card.TryApply(abilityController))
         {
             return;
         }
 
+        int stacks = cardStacks.TryGetValue(card, out int value) ? value : 0;
+        cardStacks[card] = stacks + 1;
+
         pendingLevelUps--;
 
         levelUpPanel.SetActive(false);
@@ -93,21 +162,5 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    // Pozostawiono dla Buttonów, które nie przekazują konkretnego indeksu.
-    public void SelectUpgrade()
-    {
-        pendingLevelUps--;
-
-        levelUpPanel.SetActive(false);
-
-        if (pendingLevelUps > 0)
-        {
-            ShowLevelUpPanel();
-        }
-        else
-        {
-            Time.timeScale = 1f;
-        }
-    }
 }
 

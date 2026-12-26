@@ -23,6 +23,12 @@ public class BarrierEnemyHealthScript : EnemyHealthScript
 
     public override void GetHit(float amount, DamageInfo? damageInfo = null)
     {
+        if (!TryGetComponent(out EnemyStateManager enemyState) ||
+            !enemyState.HasPassedEnemyTrigger)
+        {
+            return;
+        }
+
         if (damageInfo.HasValue && barrierStateManager != null)
         {
             Barrier side = SimplifyVectorToDirection(damageInfo.Value.HitDirection);

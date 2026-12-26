@@ -42,6 +42,19 @@ public class AbilityController : MonoBehaviour
         return ability.LevelUp();
     }
 
+    public bool TryApplyUpgrade(int abilityIndex, AbilityModifierType modifierType, float value)
+    {
+        if (abilityIndex < 0 || abilityIndex >= abilities.Length)
+            return false;
+
+        AbilityInstance ability = abilities[abilityIndex];
+        if (ability == null)
+            return false;
+
+        ability.AddModifier(modifierType, value);
+        return true;
+    }
+
     public void ResetAbilities()
     {
         foreach (var ability in abilities)
@@ -51,12 +64,41 @@ public class AbilityController : MonoBehaviour
         }
     }
 
+    public bool TryActivateSelected(Vector2 targetPosition)
+    {
+        if (selectedAbility == null)
+            return false;
+
+        if (abilityVisual == null)
+            return false;
+
+        bool activated = selectedAbility.TryActivate(
+            context,
+            targetPosition,
+            abilityVisual.gameObject);
+
+        if (activated)
+            UnselectAbility();
+
+        return activated;
+    }
+
     public void SelectAbility(int index)
     {
         if (index < 0 || index >= abilities.Length)
             return;
 
         selectedAbility = abilities[index];
+        if (selectedAbility == null)
+            return;
+
+        if (!selectedAbility.IsReady)
+        {
+            selectedAbility = null;
+            Debug.Log($"Ability \"{abilities[index].Data.abilityName}\" is on cooldown.");
+            return;
+        }
+
         InstantianeVisuals(selectedAbility);
 
         if(selectedAbility != null)
@@ -70,7 +112,7 @@ public class AbilityController : MonoBehaviour
             else
             {
                 isTargeting = false;
-                //selectedAbility.Data.Activate(context, selectedAbility.CurrentStats, Vector2.zero);
+                TryActivateSelected(Vector2.zero);
             }
         }
     }

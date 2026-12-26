@@ -15,6 +15,7 @@ public class TiaraScript : MonoBehaviour
     private float distanceTravelled;
     private Vector2 previousPosition;
     private float stunDuration;
+    private int remainingRicochets;
 
     void Awake()
     {
@@ -22,7 +23,15 @@ public class TiaraScript : MonoBehaviour
         rb.gravityScale = 0f;
     }
 
-    public void SetStats(Transform player, Vector2 targetPosition, float distance, float startSpeed, float damage, float stunDuration)
+    public void SetStats(
+        Transform player,
+        Vector2 targetPosition,
+        float distance,
+        float startSpeed,
+        float damage,
+        float stunDuration,
+        float angleDegrees = 0f,
+        int ricochetCount = 0)
     {
         this.damage = damage;
 
@@ -42,6 +51,7 @@ public class TiaraScript : MonoBehaviour
 
         returnTarget = player;
         direction = targetPosition - rb.position;
+        direction = Quaternion.Euler(0f, 0f, angleDegrees) * direction;
         range = Mathf.Max(0f, distance);
         speed = startSpeed;
         returnSpeed = startSpeed * 1.5f;
@@ -49,6 +59,7 @@ public class TiaraScript : MonoBehaviour
         previousPosition = rb.position;
         comeBack = false;
         this.stunDuration = stunDuration;
+        remainingRicochets = Mathf.Max(0, ricochetCount);
     }
 
     void FixedUpdate()
@@ -99,5 +110,24 @@ public class TiaraScript : MonoBehaviour
             collision.GetComponent<HealthScript>()?.GetHit(damage, new DamageInfo(hitDirection));
             collision.GetComponent<EnemyStateManager>()?.Stun(stunDuration);
         }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (remainingRicochets <= 0)
+            return;
+
+        bool isWall =
+            collision.gameObject.CompareTag("Wall") ||
+            collision.gameObject.layer == LayerMask.NameToLayer("Wall") ||
+            collision.gameObject.layer == LayerMask.NameToLayer("Ground");
+
+        if (!isWall || collision.contactCount == 0)
+            return;
+
+        Vector2 normal = collision.GetContact(0).normal;
+        direction = Vector2.Reflect(direction.normalized, normal);
+        rb.linearVelocity = direction.normalized * speed;
+        remainingRicochets--;
     }
 }

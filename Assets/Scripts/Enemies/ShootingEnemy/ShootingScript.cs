@@ -44,8 +44,21 @@ public class ShootingScript : MonoBehaviour
 
     private IEnumerator ShootLoop()
     {
+        EnemyStateManager enemyState = GetComponent<EnemyStateManager>();
+
         while (true)
         {
+            if (enemyState == null)
+            {
+                yield break;
+            }
+
+            if (!enemyState.HasPassedEnemyTrigger)
+            {
+                yield return null;
+                continue;
+            }
+
             GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
             projectile.GetComponent<FireballScript>().SetStats(WaveManagerScript.Instance.GetPlayerPosition(), speed, damage);
             yield return new WaitForSeconds(shotInterval);

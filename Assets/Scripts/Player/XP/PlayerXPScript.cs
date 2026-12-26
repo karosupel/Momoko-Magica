@@ -1,5 +1,7 @@
 using UnityEngine;
 using System;
+using UnityEngine.UI;
+using TMPro;
 
 public class PlayerXPScript : MonoBehaviour
 {
@@ -11,6 +13,9 @@ public class PlayerXPScript : MonoBehaviour
     [SerializeField] private int baseXPRequired = 6;
     [SerializeField] private int xpIncreasePerLevel = 0;
 
+    [SerializeField] Slider xpSlider;
+    private TextMeshProUGUI xpText;
+
     public int CurrentXP => currentXP;
     public int PlayerLevel => playerLevel;
     public int XPRequired => baseXPRequired +
@@ -18,6 +23,15 @@ public class PlayerXPScript : MonoBehaviour
 
     public event Action<int, int> OnXPChanged;
     public event Action<int> OnLevelUp;
+
+    void Start()
+    {
+        xpSlider.maxValue = XPRequired;
+        xpSlider.value = CurrentXP;
+
+        xpText = xpSlider.GetComponentInChildren<TextMeshProUGUI>();
+        xpText.text = CurrentXP.ToString() + "/" + XPRequired.ToString();
+    }
 
     public void AddExperience(int amount)
     {
@@ -33,7 +47,10 @@ public class PlayerXPScript : MonoBehaviour
         }
 
         OnXPChanged?.Invoke(currentXP, XPRequired);
-        Debug.Log("current xp: " + currentXP);
+
+        xpSlider.maxValue = XPRequired;
+        xpSlider.value = CurrentXP;
+        xpText.text = CurrentXP.ToString() + "/" + XPRequired.ToString();
     }
 }
 

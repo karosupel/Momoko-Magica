@@ -16,6 +16,12 @@ public class EnemyHealthScript : HealthScript
         if (isDead)
             return;
 
+        if (!TryGetComponent(out EnemyStateManager enemyState) ||
+            !enemyState.HasPassedEnemyTrigger)
+        {
+            return;
+        }
+
         currentHp -= amount;
         Debug.Log(gameObject.name + "current hp = " + currentHp.ToString());
         if (currentHp > 0f)

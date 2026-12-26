@@ -23,6 +23,12 @@ public class ShootingEnemyAttackState : EnemyBaseState
 
     public override void FixedUpdateState(EnemyStateManager enemy)
     {
+        if (!enemy.HasPassedEnemyTrigger)
+        {
+            enemy.SwitchState(enemy.moveState);
+            return;
+        }
+
         hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
         if(hit)
         {

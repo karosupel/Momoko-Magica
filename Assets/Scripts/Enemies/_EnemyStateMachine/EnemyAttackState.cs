@@ -27,6 +27,13 @@ public class EnemyAttackState : EnemyBaseState
     public override void FixedUpdateState(EnemyStateManager enemy)
     {
         rb.linearVelocity = Vector2.zero;
+
+        if (!enemy.HasPassedEnemyTrigger)
+        {
+            enemy.SwitchState(enemy.moveState);
+            return;
+        }
+
         hit = RaycastAttackCone(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
         if(hit.collider != null)
         {

@@ -19,6 +19,10 @@ public class HealthScript : MonoBehaviour
         get {return currentHp;} 
         set {currentHp = value;}
     }
+    public float MaxHp
+    {
+        get { return maxHp; }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
     {

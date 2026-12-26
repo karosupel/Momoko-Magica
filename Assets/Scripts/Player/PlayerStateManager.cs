@@ -36,7 +36,7 @@ public class PlayerStateManager : MonoBehaviour
     
 
     //getters & setters
-    public float MoveSpeed { get { return moveSpeed; } }
+    public float MoveSpeed { get { return moveSpeed; } set { moveSpeed = value; } }
     public float HorizontalDirectionTolerance { get { return horizontalDirectionTolerance; } }
     public float AttackRange { get { return attackRange; } set { attackRange = value; } }
     public float DamageLight { get { return damageLight; } set { damageLight = value; } }
@@ -123,13 +123,7 @@ public class PlayerStateManager : MonoBehaviour
         // {
             if(abilityController.IsTargeting)
             {
-                abilityController.selectedAbility.Data.Activate(
-                    new AbilityContext(gameObject),
-                    abilityController.selectedAbility.CurrentStats,
-                    mousePosition,
-                    abilityController.abilityVisual.gameObject
-                );
-                abilityController.UnselectAbility();
+                abilityController.TryActivateSelected(mousePosition);
             }
             else
             {

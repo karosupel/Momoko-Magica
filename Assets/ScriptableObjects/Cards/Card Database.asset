@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa1aa7c6aad06b409cb8be1b462c0cc, type: 3}
+  m_Name: Card Database
+  m_EditorClassIdentifier: Assembly-CSharp::CardDatabase
+  baseCards:
+  - {fileID: 11400000, guid: 3412a538703d95741b3983e239ed0c35, type: 2}
+  meteorCards:
+  - {fileID: 11400000, guid: 8cba24d86c967884e916d866beb7a40f, type: 2}
+  tiaraCards:
+  - {fileID: 11400000, guid: 6431b55c3a0dfbd41a4e1de6a9e17180, type: 2}
+  whirlCards:
+  - {fileID: 11400000, guid: f06926ee4f5f999489113d3337113103, type: 2}

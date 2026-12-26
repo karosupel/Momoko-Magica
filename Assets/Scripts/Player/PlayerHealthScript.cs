@@ -52,4 +52,21 @@ public class PlayerHealthScript : HealthScript
         playerHpBar.value = currentHp;
         hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
     }
+
+    public void AddMaxHealth(float amount)
+    {
+        amount = Mathf.Max(0f, amount);
+        maxHp += amount;
+        currentHp += amount;
+
+        if (playerHpBar != null)
+        {
+            playerHpBar.maxValue = maxHp;
+            playerHpBar.value = currentHp;
+        }
+
+        if (hpText != null)
+            hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
+    }
+
 }

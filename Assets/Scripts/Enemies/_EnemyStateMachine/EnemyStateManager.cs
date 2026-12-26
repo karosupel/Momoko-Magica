@@ -23,6 +23,9 @@ public class EnemyStateManager : MonoBehaviour
     [SerializeField] float damage;
     [SerializeField] float damageTimeInterval;
     [SerializeField] float stunDuration;
+    private bool hasPassedEnemyTrigger;
+
+    public bool HasPassedEnemyTrigger => hasPassedEnemyTrigger;
 
     //getters & setters
     public EnemyBaseState CurrentState {get {return currentState;} set{currentState = value;}}
@@ -80,6 +83,17 @@ public class EnemyStateManager : MonoBehaviour
         stunnedState.previousState = currentState;
         stunnedState.stunDuration = duration;
         SwitchState(stunnedState);
+    }
+
+    public void SetHasPassedEnemyTrigger(bool value)
+    {
+        hasPassedEnemyTrigger = value;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("ShootTrigger"))
+            hasPassedEnemyTrigger = true;
     }
 
     void OnDrawGizmos()
