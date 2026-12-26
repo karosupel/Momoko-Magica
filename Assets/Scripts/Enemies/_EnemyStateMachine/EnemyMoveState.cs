@@ -38,6 +38,9 @@ public class EnemyMoveState : EnemyBaseState
             && IsBlockedByEnemy(desiredVelocity, enemy.EnemyStopDistance);
         rb.linearVelocity = blockedByEnemy ? Vector2.zero : desiredVelocity;
 
+        if (!enemy.HasPassedEnemyTrigger)
+            return;
+
         hit = RaycastAttackCone(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies")).collider != null;
         if(hit)
         {

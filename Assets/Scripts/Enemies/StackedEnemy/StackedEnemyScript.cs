@@ -43,7 +43,7 @@ public class StackedEnemyScript : MonoBehaviour
         down_enemy = promotedEnemy;
         up_enemy = null;
 
-        EnableComponentsOnFall(down_enemy);
+        EnableComponentsOnFall(down_enemy, enemyStateManager.HasPassedEnemyTrigger);
         enemyStateManager.CurrentState = pastState;
     }
 
@@ -54,11 +54,12 @@ public class StackedEnemyScript : MonoBehaviour
         enemy.GetComponent<EnemyStateManager>().enabled = false;
     }
 
-    void EnableComponentsOnFall(GameObject enemy)
+    void EnableComponentsOnFall(GameObject enemy, bool hasPassedEnemyTrigger)
     {
         enemy.GetComponent<Rigidbody2D>().simulated = true;
         enemy.GetComponent<Collider2D>().enabled = true;
         enemy.GetComponent<EnemyStateManager>().enabled = true;
+        enemy.GetComponent<EnemyStateManager>().SetHasPassedEnemyTrigger(hasPassedEnemyTrigger);
         enemyHealthScript = enemy.GetComponent<EnemyHealthScript>();
         enemyHealthScript.Died += DestroyStack;
         enemyStateManager = enemy.GetComponent<EnemyStateManager>();
