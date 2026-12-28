@@ -17,7 +17,7 @@ MonoBehaviour:
     distanceBetween: 0
     EnemiesToSpawnData:
     - numberInLine: 0
-      enemyPrefab: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      enemyPrefab: {fileID: 1620725652743669422, guid: 74e8538eea2855c4c9ef3c64f277c732, type: 3}
   isBigWave: 0
   spawningCooldown: 0
   maxNumberOfPlaces: 1
