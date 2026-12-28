@@ -21,15 +21,13 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 7413177061645767086, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - time: 0.48333332
-      value: {fileID: 1059498150624889375, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - time: 0.98333335
-      value: {fileID: 2516196931189920150, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - time: 1.5166667
-      value: {fileID: -3963153969121838880, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
+      value: {fileID: -7857376599001017318, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
+    - time: 0.6666667
+      value: {fileID: -7857710588332348350, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
+    - time: 1.3333334
+      value: {fileID: -5021070057499678125, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
     - time: 2
-      value: {fileID: 7413177061645767086, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
+      value: {fileID: -3862165319828422166, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -52,11 +50,10 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 7413177061645767086, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - {fileID: 1059498150624889375, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - {fileID: 2516196931189920150, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - {fileID: -3963153969121838880, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
-    - {fileID: 7413177061645767086, guid: cb2f7ca6a1d55a646b494667ab1147d8, type: 3}
+    - {fileID: -7857376599001017318, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
+    - {fileID: -7857710588332348350, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
+    - {fileID: -5021070057499678125, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
+    - {fileID: -3862165319828422166, guid: af2ac349e03a8c34289a2d230adb28a4, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
