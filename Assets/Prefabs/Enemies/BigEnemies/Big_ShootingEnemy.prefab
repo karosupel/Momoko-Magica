@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2065691254428831583, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2065691254428831583, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2065691254428831583, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
       propertyPath: m_LocalPosition.x
@@ -59,6 +59,22 @@ PrefabInstance:
     - target: {fileID: 3606159094236842247, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
       propertyPath: m_Name
       value: Big_ShootingEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4327066382291759214, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3555583035288197239, guid: 710f3d4106a1e884095d75f35b663e86, type: 3}
+    - target: {fileID: 5455468082885362896, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: ed9fa16ac7282fc408ee9e7cca23d395, type: 2}
+    - target: {fileID: 6107201885425559452, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6107201885425559452, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6144363824660281781, guid: 5405dfbdf54bef0418124e31252e81da, type: 3}
       propertyPath: shootingEnemyStats

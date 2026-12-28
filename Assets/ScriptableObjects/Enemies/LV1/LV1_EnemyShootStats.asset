@@ -21,7 +21,7 @@ MonoBehaviour:
   damageTimeInterval: 2
   stunDuration: 0
   projectilePrefab: {fileID: 6612560670790964735, guid: 82aec4abe3a180449b7808ce8933cbb3, type: 3}
-  shotInterval: 2
+  shotInterval: 2.5
   numberOfProjectiles: 1
   projectileDamage: 1
   projectileSpeed: 1
