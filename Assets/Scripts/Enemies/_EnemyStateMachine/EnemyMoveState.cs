@@ -13,6 +13,15 @@ public class EnemyMoveState : EnemyBaseState
     private readonly RaycastHit2D[] enemyHits = new RaycastHit2D[8];
     private ContactFilter2D enemyFilter;
     private bool hit;
+
+    public override void OnAttack(EnemyStateManager enemy)
+    {
+        if (enemy.HasPassedEnemyTrigger &&
+            enemy.TryGetComponent(out ShootingScript shootingScript))
+        {
+            shootingScript.Shoot();
+        }
+    }
     public override void EnterState(EnemyStateManager enemy)
     {
         speed = enemy.Speed;

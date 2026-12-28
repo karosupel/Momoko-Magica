@@ -12,6 +12,7 @@ public class ShootingScript : MonoBehaviour
     [SerializeField] int numberOfProjectiles = 1;
     private float damage;
     private float speed = 5f;
+    private float shootTimer;
 
     public void Configure(ShootingEnemyStats stats)
     {
@@ -46,11 +47,39 @@ public class ShootingScript : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (!isConfigured)
+            return;
+
+        EnemyStateManager enemyState = GetComponent<EnemyStateManager>();
+        bool isTopStacked = enemyState is ShootingEnemyStateManager shootingEnemy &&
+            shootingEnemy.IsTopStacked;
+
+        if (enemyState == null ||
+            (!enemyState.HasPassedEnemyTrigger && !isTopStacked))
+        {
+            shootTimer = 0f;
+            return;
+        }
+
+        shootTimer += Time.deltaTime;
+        if (shootTimer < Mathf.Max(0.01f, shotInterval))
+            return;
+
+        Shoot();
+        shootTimer %= Mathf.Max(0.01f, shotInterval);
+    }
+
     public void Shoot()
     {
         EnemyStateManager enemyState = GetComponent<EnemyStateManager>();
 
-        if (!isConfigured || enemyState == null || !enemyState.HasPassedEnemyTrigger)
+        bool isTopStacked = enemyState is ShootingEnemyStateManager shootingEnemy &&
+            shootingEnemy.IsTopStacked;
+
+        if (!isConfigured || enemyState == null ||
+            (!enemyState.HasPassedEnemyTrigger && !isTopStacked))
             return;
 
         if (WaveManagerScript.Instance == null)

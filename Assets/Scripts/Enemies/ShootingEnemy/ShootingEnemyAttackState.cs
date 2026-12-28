@@ -5,10 +5,13 @@ public class ShootingEnemyAttackState : EnemyBaseState
     private float attackRange;
     private Vector2 direction;
     private RaycastHit2D hit;
+    private Rigidbody2D rb;
     public override void EnterState(EnemyStateManager enemy)
     {
         attackRange = enemy.AttackRange;
         direction = enemy.direction;
+        rb = enemy.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = Vector2.zero;
     }
     public override void UpdateState(EnemyStateManager enemy)
     {
@@ -17,7 +20,11 @@ public class ShootingEnemyAttackState : EnemyBaseState
 
     public override void FixedUpdateState(EnemyStateManager enemy)
     {
-        if (!enemy.HasPassedEnemyTrigger)
+        rb.linearVelocity = Vector2.zero;
+
+        if (!enemy.HasPassedEnemyTrigger &&
+            enemy is ShootingEnemyStateManager shootingEnemy &&
+            !shootingEnemy.IsTopStacked)
         {
             enemy.SwitchState(enemy.moveState);
             return;
@@ -26,16 +33,11 @@ public class ShootingEnemyAttackState : EnemyBaseState
         hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
         if (!hit)
         {
-            enemy.SwitchState(enemy.moveState);
+            bool isTopStacked = enemy is ShootingEnemyStateManager topEnemy &&
+                topEnemy.IsTopStacked;
+
+            if (!isTopStacked)
+                enemy.SwitchState(enemy.moveState);
         }
-    }
-
-    public override void OnAttack(EnemyStateManager enemy)
-    {
-        if (!enemy.HasPassedEnemyTrigger)
-            return;
-
-        if (enemy.TryGetComponent(out ShootingScript shootingScript))
-            shootingScript.Shoot();
     }
 }

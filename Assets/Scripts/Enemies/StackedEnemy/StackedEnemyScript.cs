@@ -45,6 +45,9 @@ public class StackedEnemyScript : MonoBehaviour
 
         EnableComponentsOnFall(down_enemy, enemyStateManager.HasPassedEnemyTrigger);
         enemyStateManager.CurrentState = pastState;
+
+        if (enemyStateManager is ShootingEnemyStateManager shootingEnemy)
+            shootingEnemy.SetTopStacked(true);
     }
 
     void DisableComponentsOnStart(GameObject enemy)
