@@ -2,9 +2,6 @@ using UnityEngine;
 
 public class ShootingEnemyAttackState : EnemyBaseState
 {
-    private float damage;
-    private float damageTimeInterval;
-    private float damageTimer;
     private float attackRange;
     private Vector2 direction;
     private RaycastHit2D hit;
@@ -12,9 +9,6 @@ public class ShootingEnemyAttackState : EnemyBaseState
     {
         attackRange = enemy.AttackRange;
         direction = enemy.direction;
-        damage = enemy.Damage;
-        damageTimeInterval = enemy.DamageTimeInterval;
-        damageTimer = 0;
     }
     public override void UpdateState(EnemyStateManager enemy)
     {
@@ -30,22 +24,18 @@ public class ShootingEnemyAttackState : EnemyBaseState
         }
 
         hit = Physics2D.Raycast(enemy.transform.position, direction, attackRange, LayerMask.GetMask("AttackableByEnemies"));
-        if(hit)
-        {
-            if(hit.collider.gameObject.CompareTag("School"))
-            {
-                damageTimer += Time.fixedDeltaTime;
-                if(damageTimer < damageTimeInterval)
-                {
-                    return;
-                }
-                hit.collider.gameObject.GetComponent<HealthScript>().GetHit(damage);
-                damageTimer -= damageTimeInterval;
-            }
-        }
-        else
+        if (!hit)
         {
             enemy.SwitchState(enemy.moveState);
         }
+    }
+
+    public override void OnAttack(EnemyStateManager enemy)
+    {
+        if (!enemy.HasPassedEnemyTrigger)
+            return;
+
+        if (enemy.TryGetComponent(out ShootingScript shootingScript))
+            shootingScript.Shoot();
     }
 }

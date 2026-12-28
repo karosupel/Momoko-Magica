@@ -4,6 +4,9 @@ using UnityEngine;
 public class EnemyStateManager : MonoBehaviour
 {
     public const float AttackConeHalfAngle = 30f;
+
+    [SerializeField] Animator animator;
+
     [SerializeField] private EnemyStatistics baseEnemyStats;
     public virtual EnemyStatistics enemyStats => baseEnemyStats;
     EnemyBaseState currentState;
@@ -49,6 +52,7 @@ public class EnemyStateManager : MonoBehaviour
         }
 
         currentState = moveState;
+        animator.SetBool("isMoving",true);
         currentState.EnterState(this);
         speed = enemyStats.speed;
         frequency = enemyStats.frequency;
@@ -75,6 +79,9 @@ public class EnemyStateManager : MonoBehaviour
     public void SwitchState(EnemyBaseState state)
     {
         currentState = state;
+        animator.SetBool("isMoving", state == moveState);
+        animator.SetBool("isAttacking", state == AttackState);
+        animator.SetBool("isStunned", state == stunnedState);
         currentState.EnterState(this);
     }
 
@@ -83,6 +90,30 @@ public class EnemyStateManager : MonoBehaviour
         stunnedState.previousState = currentState;
         stunnedState.stunDuration = duration;
         SwitchState(stunnedState);
+    }
+
+    // Called by the attack animation's Animation Event.
+    public void Attack()
+    {
+        if (enabled && currentState != null)
+            currentState.OnAttack(this);
+    }
+
+    public void DisableControl()
+    {
+        if (TryGetComponent(out Rigidbody2D rb))
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
+        }
+
+        if (TryGetComponent(out Collider2D collider))
+            collider.enabled = false;
+
+        if (TryGetComponent(out ShootingScript shootingScript))
+            shootingScript.enabled = false;
+
+        enabled = false;
     }
 
     public void SetHasPassedEnemyTrigger(bool value)

@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShootingScript : MonoBehaviour
@@ -8,7 +5,6 @@ public class ShootingScript : MonoBehaviour
     [SerializeField] GameObject projectilePrefab;
     [SerializeField] private Transform firePoint;
     private float shotInterval = 2f;
-    private Coroutine shootCoroutine;
     private bool isConfigured;
 
     [Header("Projectiles Parameters")]
@@ -50,67 +46,36 @@ public class ShootingScript : MonoBehaviour
         }
     }
 
-    private IEnumerator ShootLoop()
+    public void Shoot()
     {
         EnemyStateManager enemyState = GetComponent<EnemyStateManager>();
 
-        while (true)
+        if (!isConfigured || enemyState == null || !enemyState.HasPassedEnemyTrigger)
+            return;
+
+        if (WaveManagerScript.Instance == null)
         {
-            if (!isConfigured)
-                yield break;
+            Debug.LogError("ShootingScript requires WaveManagerScript.Instance.", this);
+            return;
+        }
 
-            if (enemyState == null)
-                yield break;
+        Vector2 playerPosition = WaveManagerScript.Instance.GetPlayerPosition();
+        for (int i = 0; i < numberOfProjectiles; i++)
+        {
+            float angle = numberOfProjectiles == 1
+                ? 0f
+                : Mathf.Lerp(-15f, 15f, (float)i / (numberOfProjectiles - 1));
 
-            if (!enemyState.HasPassedEnemyTrigger)
+            GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
+            FireballScript fireball = projectile.GetComponent<FireballScript>();
+            if (fireball == null)
             {
-                yield return null;
+                Debug.LogError("Projectile prefab requires a FireballScript.", projectile);
+                Destroy(projectile);
                 continue;
             }
 
-            if (WaveManagerScript.Instance == null)
-            {
-                Debug.LogError("ShootingScript requires WaveManagerScript.Instance.", this);
-                yield break;
-            }
-
-            Vector2 playerPosition = WaveManagerScript.Instance.GetPlayerPosition();
-            for (int i = 0; i < numberOfProjectiles; i++)
-            {
-                float angle = numberOfProjectiles == 1
-                    ? 0f
-                    : Mathf.Lerp(-15f, 15f, (float)i / (numberOfProjectiles - 1));
-
-                GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
-                FireballScript fireball = projectile.GetComponent<FireballScript>();
-                if (fireball == null)
-                {
-                    Debug.LogError("Projectile prefab requires a FireballScript.", projectile);
-                    Destroy(projectile);
-                    continue;
-                }
-
-                fireball.SetStats(playerPosition, speed, damage, angle);
-            }
-
-            yield return new WaitForSeconds(shotInterval);
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.gameObject.CompareTag("ShootTrigger") && shootCoroutine == null)
-        {
-            shootCoroutine = StartCoroutine(ShootLoop());
-        }
-    }
-
-    void OnDisable()
-    {
-        if (shootCoroutine != null)
-        {
-            StopCoroutine(shootCoroutine);
-            shootCoroutine = null;
+            fireball.SetStats(playerPosition, speed, damage, angle);
         }
     }
 }

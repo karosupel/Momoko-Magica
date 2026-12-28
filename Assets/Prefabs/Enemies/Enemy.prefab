@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1881903812805511854}
   - component: {fileID: 1500580934640367334}
   - component: {fileID: 4840593775723107753}
+  - component: {fileID: 389923230640908770}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Untagged
@@ -85,8 +86,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.004805972, g: 0.091634504, b: 0.33962262, a: 1}
+  m_Sprite: {fileID: 2488616295257964302, guid: 350f7a98ca7ed5c4a8324bcaf667c8f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -180,6 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a328fc633255c94bb3fe06e35e43b9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateManager
+  animator: {fileID: 389923230640908770}
   baseEnemyStats: {fileID: 11400000, guid: 3c6195d8fe865de4ab696af8639b0148, type: 2}
   speed: 0.3
   frequency: 6
@@ -204,3 +206,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthScript
   maxHp: 100
   currentHp: 0
+--- !u!95 &389923230640908770
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8995756477919732789}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 170e5e0942d98264a9212406057655a0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
