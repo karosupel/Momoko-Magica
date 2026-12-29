@@ -241,7 +241,7 @@ public class BossStateManager : MonoBehaviour
         }
 
         Vector2 player = GetPlayerPosition();
-        Vector2 direction = Vector2.down;
+        Vector2 direction = GetCardinalDirection(player - (Vector2)transform.position);
 
         Vector2 perpendicular = new Vector2(-direction.y, direction.x);
         int count = Mathf.Max(1, wallProjectileCount);
@@ -282,6 +282,14 @@ public class BossStateManager : MonoBehaviour
                 holes.Add(i);
         }
         return holes;
+    }
+
+    private Vector2 GetCardinalDirection(Vector2 direction)
+    {
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+            return direction.x >= 0f ? Vector2.right : Vector2.left;
+
+        return direction.y >= 0f ? Vector2.up : Vector2.down;
     }
 
     private Vector2 GetPlayerPosition()
