@@ -40,6 +40,9 @@ public class BossRelocateState : BossBaseState
         {
             rb.linearVelocity = Vector2.zero;
             enemy.IsIntroImmune = false;
+            if (enemy.animator != null)
+                enemy.animator.SetBool("isRelocating", false);
+
             enemy.SwitchState(enemy.currentAttackPhase);
             return;
         }

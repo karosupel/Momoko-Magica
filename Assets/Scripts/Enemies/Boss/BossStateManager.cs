@@ -13,6 +13,7 @@ public class BossStateManager : MonoBehaviour
     public BossBaseState currentAttackPhase;
     public Rigidbody2D rb;
     public float Damage = 20f; //bazowy damage za wejście w bossa
+    public Animator animator;
 
     [Header("Barriers")]
     [SerializeField] Barrier barrier_placements =
@@ -71,8 +72,14 @@ public class BossStateManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
     {
+        animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         IsIntroImmune = true;
+        if (animator != null)
+        {
+            animator.SetBool("FirstPhase", true);
+            animator.SetBool("isRelocating", false);
+        }
         SpawnBarriers();
         currentState = bossMove;
         currentState.EnterState(this);
@@ -107,12 +114,20 @@ public class BossStateManager : MonoBehaviour
 
         IsIntroImmune = false;
         currentAttackPhase = bossFirstPhase;
+        if (animator != null)
+        {
+            animator.SetBool("FirstPhase", true);
+            animator.SetTrigger("OnEnter");
+        }
         SwitchState(bossFirstPhase);
     }
 
     private void StartSecondPhase()
     {
         currentAttackPhase = bossSecondPhase;
+        if (animator != null)
+            animator.SetBool("FirstPhase", false);
+
         if (currentState == bossRelocate)
             return;
 
@@ -145,6 +160,9 @@ public class BossStateManager : MonoBehaviour
             firstAttacksSinceRelocate = 0;
         else
             secondAttacksSinceRelocate = 0;
+
+        if (animator != null)
+            animator.SetBool("isRelocating", true);
 
         SwitchState(bossRelocate);
     }
