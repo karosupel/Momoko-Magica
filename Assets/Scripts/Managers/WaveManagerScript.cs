@@ -16,7 +16,7 @@ public class WaveManagerScript : MonoBehaviour
     private readonly List<GameObject> activeEnemies = new List<GameObject>();
 
     [Header("Walls")]
-    [SerializeField] GameObject walls;
+    [SerializeField] public GameObject walls;
     WallsManager wallsManager;
     [SerializeField] float distanceFromCenter;
 

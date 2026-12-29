@@ -58,7 +58,12 @@ public class EnemyHealthScript : HealthScript
 
     private void CompleteDeath()
     {
-        Died?.Invoke();
+        RaiseDied();
         Destroy(gameObject);
+    }
+
+    protected void RaiseDied()
+    {
+        Died?.Invoke();
     }
 }

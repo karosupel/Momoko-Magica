@@ -33,10 +33,15 @@ public class PlayerHealthScript : HealthScript
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        if(other.CompareTag("Boss"))
         {
-            GetHit(other.GetComponent<EnemyStateManager>().Damage);
+            GetHit(other.GetComponent<BossStateManager>().Damage);
+            return;
         }
+        if(other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {         
+            GetHit(other.GetComponent<EnemyStateManager>().Damage);
+        }   
     }
 
     public void Heal(float amount)
