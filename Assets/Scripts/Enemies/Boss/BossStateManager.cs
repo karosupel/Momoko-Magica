@@ -328,19 +328,19 @@ public class BossStateManager : MonoBehaviour
         {
             case Barrier.Up:
                 position = transform.position + Vector3.up * barrierOffset;
-                rotation = Quaternion.Euler(0f, 0f, 90f);
+                rotation = Quaternion.Euler(0f, 0f, 180f);
                 break;
             case Barrier.Down:
                 position = transform.position + Vector3.down * barrierOffset;
-                rotation = Quaternion.Euler(0f, 0f, -90f);
+                rotation = Quaternion.Euler(0f, 0f, 0f);
                 break;
             case Barrier.Left:
                 position = transform.position + Vector3.left * barrierOffset;
-                rotation = Quaternion.identity;
+                rotation = Quaternion.Euler(0f, 0f, -90f);
                 break;
             case Barrier.Right:
                 position = transform.position + Vector3.right * barrierOffset;
-                rotation = Quaternion.Euler(0f, 0f, 180f);
+                rotation = Quaternion.Euler(0f, 0f, 90f);
                 break;
             default:
                 return;
