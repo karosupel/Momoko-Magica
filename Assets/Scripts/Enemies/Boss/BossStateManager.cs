@@ -12,6 +12,7 @@ public class BossStateManager : MonoBehaviour
 
     public BossBaseState currentAttackPhase;
     public Rigidbody2D rb;
+    public Collider2D hitbox;
     public float Damage = 20f; //bazowy damage za wejście w bossa
     public Animator animator;
 
@@ -74,6 +75,7 @@ public class BossStateManager : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        hitbox = GetComponent<Collider2D>();
         IsIntroImmune = true;
         if (animator != null)
         {

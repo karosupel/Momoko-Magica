@@ -3,6 +3,7 @@ using UnityEngine;
 public class BossRelocateState : BossBaseState
 {
     private Rigidbody2D rb;
+    private Collider2D hitbox;
     private Vector2 relocationPoint;
     private Collider2D range;
     private float offset;
@@ -10,6 +11,8 @@ public class BossRelocateState : BossBaseState
     public override void EnterState(BossStateManager enemy)
     {
         rb = enemy.rb;
+        hitbox = enemy.hitbox;
+        hitbox.enabled = false;
         range = WaveManagerScript.Instance.walls.transform.GetChild(3).GetComponent<BoxCollider2D>();
         offset = enemy.offset;
 
@@ -43,6 +46,7 @@ public class BossRelocateState : BossBaseState
             if (enemy.animator != null)
                 enemy.animator.SetBool("isRelocating", false);
 
+            hitbox.enabled = true;
             enemy.SwitchState(enemy.currentAttackPhase);
             return;
         }

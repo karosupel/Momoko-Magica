@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +17,10 @@ public class WaveManagerScript : MonoBehaviour
     [SerializeField] Camera mainCamera;
     private readonly List<GameObject> activeEnemies = new List<GameObject>();
 
-    [SerializeField] Image waveCounter;
+    [SerializeField] Image waveCounterUI;
+    [SerializeField] int waveCounter = 0;
+    [SerializeField] GameObject DayOverPanel;
+    public event Action OnDayOver;
 
     [Header("Walls")]
     [SerializeField] public GameObject walls;
@@ -41,6 +45,7 @@ public class WaveManagerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        DayOverPanel.SetActive(false);
         StartCoroutine(SpawningLoop());
     }
 
@@ -62,12 +67,18 @@ public class WaveManagerScript : MonoBehaviour
             yield return StartCoroutine(SpawnWave(wave));
             yield return new WaitUntil(() => CheckIfActiveEnemies(activeEnemies));
         }
+        if (waveCounter == waveDatabase.waves.Count())
+        {
+            Time.timeScale = 0f;
+            DayOverPanel.SetActive(true);
+            OnDayOver?.Invoke();
+        }
     }
 
     private IEnumerator SpawnWave(Wave wave)
     {
         float? zoomAmount = wave.NeedCameraZoom ? wave.CameraZoomAmount : (float?)null;
-        waveCounter.sprite = wave.waveCounterSprite;
+        waveCounterUI.sprite = wave.waveCounterSprite;
 
         if(wave.isBigWave)
         {
@@ -115,6 +126,7 @@ public class WaveManagerScript : MonoBehaviour
                 activeEnemies.Add(enemy);
             }
         }
+        waveCounter++;
         yield return new WaitForSeconds(wave.spawningCooldown);
     }
 
