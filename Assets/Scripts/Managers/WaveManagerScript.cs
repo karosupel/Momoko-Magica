@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class WaveManagerScript : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class WaveManagerScript : MonoBehaviour
     [SerializeField] float YstartPosition;
     [SerializeField] Camera mainCamera;
     private readonly List<GameObject> activeEnemies = new List<GameObject>();
+
+    [SerializeField] Image waveCounter;
 
     [Header("Walls")]
     [SerializeField] public GameObject walls;
@@ -64,6 +67,7 @@ public class WaveManagerScript : MonoBehaviour
     private IEnumerator SpawnWave(Wave wave)
     {
         float? zoomAmount = wave.NeedCameraZoom ? wave.CameraZoomAmount : (float?)null;
+        waveCounter.sprite = wave.waveCounterSprite;
 
         if(wave.isBigWave)
         {

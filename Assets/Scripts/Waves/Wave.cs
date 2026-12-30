@@ -30,4 +30,5 @@ public class Wave : ScriptableObject
     public int maxNumberOfPlaces; //maks numer przeciwników jakie może być na linii w tej falii
     public bool NeedCameraZoom;
     public float CameraZoomAmount; //later write this as a custom editor !!!
+    public Sprite waveCounterSprite;
 }

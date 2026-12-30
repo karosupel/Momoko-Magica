@@ -1,10 +1,34 @@
 fileFormatVersion: 2
-guid: 24d9e90b948cc6740afc20247dce3dc4
+guid: a8d5c4c85999dea4f9c680f05366e301
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8814316183593686455
-    second: waves_counter (3)_0
+      213: -3858874753793680653
+    second: waves_counter_transparent (1)_0
+  - first:
+      213: -2266824327472722956
+    second: waves_counter_transparent (1)_1
+  - first:
+      213: 4506574512508919157
+    second: waves_counter_transparent (1)_2
+  - first:
+      213: -4485894032055990134
+    second: waves_counter_transparent (1)_3
+  - first:
+      213: 3406072401196956105
+    second: waves_counter_transparent (1)_4
+  - first:
+      213: -563260483134231609
+    second: waves_counter_transparent (1)_5
+  - first:
+      213: -9007841744042805590
+    second: waves_counter_transparent (1)_6
+  - first:
+      213: -6242661690018000618
+    second: waves_counter_transparent (1)_7
+  - first:
+      213: -4173422624600457097
+    second: waves_counter_transparent (1)_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +61,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +75,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +99,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,23 +124,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: waves_counter (3)_0
+      name: waves_counter_transparent (1)_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 9
+        y: 0
         width: 256
-        height: 50
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 94aebea91224da580800000000000000
-      internalID: -8814316183593686455
+      spriteID: 3fa976b4bd5827ac0800000000000000
+      internalID: -3858874753793680653
       vertices: []
       indices: 
       edges: []
@@ -125,7 +149,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5fc883d74085e7b44b9f3a4524a52a47
     internalID: 0
     vertices: []
     indices: 
@@ -133,9 +157,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      waves_counter (3)_0: -8814316183593686455
+      waves_counter_transparent (1)_0: -3858874753793680653
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
