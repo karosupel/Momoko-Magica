@@ -13,7 +13,6 @@ public class PlayerHealthScript : HealthScript
         base.Start();
         playerHpBar.value = maxHp;
         hpText = playerHpBar.GetComponentInChildren<TextMeshProUGUI>();
-        hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
     }
     public override void GetHit(float amount, DamageInfo? damageInfo = null)
     {
@@ -28,7 +27,6 @@ public class PlayerHealthScript : HealthScript
             currentHp -= amount;
         }
         playerHpBar.value = currentHp;
-        hpText.text = currentHp.ToString() + "/" + maxHp.ToString();
     }
 
     void OnTriggerEnter2D(Collider2D other)

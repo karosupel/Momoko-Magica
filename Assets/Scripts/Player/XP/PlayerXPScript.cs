@@ -13,8 +13,8 @@ public class PlayerXPScript : MonoBehaviour
     [SerializeField] private int baseXPRequired = 6;
     [SerializeField] private int xpIncreasePerLevel = 0;
 
-    [SerializeField] Slider xpSlider;
-    private TextMeshProUGUI xpText;
+    [SerializeField] private Image xpFill;
+    [SerializeField] private TextMeshProUGUI xpText;
 
     public int CurrentXP => currentXP;
     public int PlayerLevel => playerLevel;
@@ -26,11 +26,7 @@ public class PlayerXPScript : MonoBehaviour
 
     void Start()
     {
-        xpSlider.maxValue = XPRequired;
-        xpSlider.value = CurrentXP;
-
-        xpText = xpSlider.GetComponentInChildren<TextMeshProUGUI>();
-        xpText.text = CurrentXP.ToString() + "/" + XPRequired.ToString();
+        UpdateXPDisplay();
     }
 
     public void AddExperience(int amount)
@@ -48,8 +44,26 @@ public class PlayerXPScript : MonoBehaviour
 
         OnXPChanged?.Invoke(currentXP, XPRequired);
 
-        xpSlider.maxValue = XPRequired;
-        xpSlider.value = CurrentXP;
+        UpdateXPDisplay();
+    }
+
+    private void UpdateXPDisplay()
+    {
+        if (xpFill == null)
+        {
+            Debug.LogError("XP fill image is not assigned.", this);
+            return;
+        }
+
+        if (xpText == null)
+        {
+            Debug.LogError("XP text is not assigned.", this);
+            return;
+        }
+
+        xpFill.fillAmount = XPRequired > 0
+            ? (float)CurrentXP / XPRequired
+            : 0f;
         xpText.text = CurrentXP.ToString() + "/" + XPRequired.ToString();
     }
 }
