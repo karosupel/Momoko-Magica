@@ -64,7 +64,7 @@ public class PlayerXPScript : MonoBehaviour
         xpFill.fillAmount = XPRequired > 0
             ? (float)CurrentXP / XPRequired
             : 0f;
-        xpText.text = CurrentXP.ToString() + "/" + XPRequired.ToString();
+        xpText.text = playerLevel.ToString();
     }
 }
 

@@ -13,6 +13,13 @@ public class AbilityController : MonoBehaviour
 
     private AbilityContext context;
 
+    [Header("AbilitiesDisplay")]
+
+    [SerializeField] GameObject AbilitiesDisplay;
+    [SerializeField] GameObject AbilityUIDisplayPrefab;
+    private AbilityDisplayScript[] abilityDisplays =
+    new AbilityDisplayScript[3];
+
     private void Awake()
     {
         context = new AbilityContext(gameObject);
@@ -28,6 +35,14 @@ public class AbilityController : MonoBehaviour
     public void EquipAbility(int index, AbilityData data)
     {
         abilities[index] = new AbilityInstance(data);
+
+        GameObject abilityDisplayPrefab = Instantiate(AbilityUIDisplayPrefab,AbilitiesDisplay.transform.position,Quaternion.identity,AbilitiesDisplay.transform);
+        AbilityDisplayScript display =
+        abilityDisplayPrefab.GetComponent<AbilityDisplayScript>();
+        abilityDisplays[index] = display;
+
+        display.SetIconAndKey(data.icon, index + 1);
+        display.SetCooldownProgress(abilities[index].CooldownProgress);
     }
 
     public bool TryUpgradeAbility(int index)
@@ -126,6 +141,15 @@ public class AbilityController : MonoBehaviour
 
     void Update()
     {
+        for (int i = 0; i < abilities.Length; i++)
+        {
+            if (abilities[i] == null || abilityDisplays[i] == null)
+                continue;
+
+            abilityDisplays[i].SetCooldownProgress(
+                abilities[i].CooldownProgress);
+        }
+        
         if(Input.GetKeyDown(KeyCode.Alpha1))
         {
             if(selectedAbility != null && abilityVisual != null)

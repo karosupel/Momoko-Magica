@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Whirlpool
   m_EditorClassIdentifier: Assembly-CSharp::WhirlAbilityScript
   abilityName: Whirlpool
-  icon: {fileID: 0}
+  icon: {fileID: 4946077161266988634, guid: ebf0baea312f3ec428702b736c0c568e, type: 3}
   levels:
   - rid: 5268780032869007432
   targetingType: 1
