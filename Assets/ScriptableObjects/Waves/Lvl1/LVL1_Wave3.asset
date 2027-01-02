@@ -33,3 +33,4 @@ MonoBehaviour:
   maxNumberOfPlaces: 1
   NeedCameraZoom: 0
   CameraZoomAmount: 0
+  waveCounterSprite: {fileID: 6493658474521171961, guid: 68138412aba46b241b184ef5da937dc3, type: 3}
