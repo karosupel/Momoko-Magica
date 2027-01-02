@@ -11,7 +11,8 @@ public class WhirlScript : MonoBehaviour
     [SerializeField] private float damageInterval = 0.5f;
     private float duration = 1f;
 
-    private readonly HashSet<Rigidbody2D> enemies = new();
+    private readonly HashSet<Rigidbody2D> pullEnemies = new();
+    private readonly HashSet<Rigidbody2D> damageEnemies = new();
     private float damageTimer = 0.5f;
     public float DamageTimer {get {return damageTimer;} set{damageTimer = value;}}
 
@@ -26,7 +27,11 @@ public class WhirlScript : MonoBehaviour
 
         if (other.attachedRigidbody != null)
         {
-            enemies.Add(other.attachedRigidbody);
+            Rigidbody2D attachedRigidbody = other.attachedRigidbody;
+            damageEnemies.Add(attachedRigidbody);
+            if (!attachedRigidbody.gameObject.CompareTag("Boss"))
+                pullEnemies.Add(attachedRigidbody);
+
             other.GetComponent<EnemyStateManager>()?.Stun(duration);
         }
     }
@@ -34,14 +39,17 @@ public class WhirlScript : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.attachedRigidbody != null)
-            enemies.Remove(other.attachedRigidbody);
+        {
+            pullEnemies.Remove(other.attachedRigidbody);
+            damageEnemies.Remove(other.attachedRigidbody);
+        }
     }
 
     private void FixedUpdate()
     {
         Vector2 center = transform.position;
 
-        foreach (Rigidbody2D enemy in enemies)
+        foreach (Rigidbody2D enemy in pullEnemies)
         {
             if (enemy == null)
                 continue;
@@ -64,7 +72,7 @@ public class WhirlScript : MonoBehaviour
 
         damageTimer -= damageInterval;
 
-        foreach (Rigidbody2D enemy in enemies)
+        foreach (Rigidbody2D enemy in damageEnemies)
         {
             if (enemy != null && enemy.TryGetComponent(out HealthScript health))
             {

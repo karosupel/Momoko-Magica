@@ -4,6 +4,9 @@ using UnityEngine;
 public class EnemyStateManager : MonoBehaviour
 {
     public const float AttackConeHalfAngle = 30f;
+
+    [SerializeField] protected Animator animator;
+
     [SerializeField] private EnemyStatistics baseEnemyStats;
     public virtual EnemyStatistics enemyStats => baseEnemyStats;
     EnemyBaseState currentState;
@@ -48,8 +51,6 @@ public class EnemyStateManager : MonoBehaviour
             return;
         }
 
-        currentState = moveState;
-        currentState.EnterState(this);
         speed = enemyStats.speed;
         frequency = enemyStats.frequency;
         magnitude = enemyStats.magnitude;
@@ -58,6 +59,10 @@ public class EnemyStateManager : MonoBehaviour
         damage = enemyStats.damage;
         damageTimeInterval = enemyStats.damageTimeInterval;
         stunDuration = enemyStats.stunDuration;
+
+        currentState = moveState;
+        UpdateAnimationParameters(moveState);
+        currentState.EnterState(this);
         
     }
 
@@ -75,7 +80,30 @@ public class EnemyStateManager : MonoBehaviour
     public void SwitchState(EnemyBaseState state)
     {
         currentState = state;
+        SetAnimatorBool("isMoving", state == moveState);
+        SetAnimatorBool("isAttacking", state == AttackState);
+        SetAnimatorBool("isStunned", state == stunnedState);
+        UpdateAnimationParameters(state);
         currentState.EnterState(this);
+    }
+
+    protected virtual void UpdateAnimationParameters(EnemyBaseState state)
+    {
+    }
+
+    protected void SetAnimatorBool(string parameterName, bool value)
+    {
+        if (animator == null)
+            return;
+
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.name == parameterName)
+            {
+                animator.SetBool(parameterName, value);
+                return;
+            }
+        }
     }
 
     public void Stun(float duration)
@@ -85,15 +113,40 @@ public class EnemyStateManager : MonoBehaviour
         SwitchState(stunnedState);
     }
 
-    public void SetHasPassedEnemyTrigger(bool value)
+    // Called by the attack animation's Animation Event.
+    public void Attack()
+    {
+        if (enabled && currentState != null)
+            currentState.OnAttack(this);
+    }
+
+    public void DisableControl()
+    {
+        if (TryGetComponent(out Rigidbody2D rb))
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
+        }
+
+        if (TryGetComponent(out Collider2D collider))
+            collider.enabled = false;
+
+        if (TryGetComponent(out ShootingScript shootingScript))
+            shootingScript.enabled = false;
+
+        enabled = false;
+    }
+
+    public virtual void SetHasPassedEnemyTrigger(bool value)
     {
         hasPassedEnemyTrigger = value;
+        UpdateAnimationParameters(CurrentState);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("ShootTrigger"))
-            hasPassedEnemyTrigger = true;
+            SetHasPassedEnemyTrigger(true);
     }
 
     void OnDrawGizmos()

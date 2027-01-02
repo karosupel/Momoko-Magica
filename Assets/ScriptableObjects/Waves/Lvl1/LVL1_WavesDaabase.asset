@@ -13,6 +13,4 @@ MonoBehaviour:
   m_Name: LVL1_WavesDaabase
   m_EditorClassIdentifier: Assembly-CSharp::WaveDatabase
   waves:
-  - {fileID: 11400000, guid: 62bcf333cdf49514dba11522de491898, type: 2}
-  - {fileID: 11400000, guid: e0b87e6a54ad44149bb41b4a2f1d7214, type: 2}
-  - {fileID: 11400000, guid: 0293e334b2fd7604f9c4a5989883bb4c, type: 2}
+  - {fileID: 11400000, guid: 344615685b8cac14dad489137cd0c6e1, type: 2}

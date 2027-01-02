@@ -3,13 +3,14 @@ using System;
 
 public class EnemyHealthScript : HealthScript
 {
+    private bool isDead;
+
     protected new void Start()
     {
         base.Start();
     }
     // EnemyHealthScript
     public event Action Died;
-    private bool isDead;
 
     public override void GetHit(float amount, DamageInfo? damageInfo = null)
     {
@@ -29,7 +30,40 @@ public class EnemyHealthScript : HealthScript
 
         currentHp = 0f;
         isDead = true;
-        Died?.Invoke();
+
+        if (TryGetComponent(out Animator animator))
+        {
+            animator.SetTrigger("Death");
+        }
+
+        if (TryGetComponent(out EnemyStateManager enemyStateControl))
+        {
+            enemyStateControl.DisableControl();
+        }
+
+        if (!TryGetComponent(out Animator _))
+        {
+            CompleteDeath();
+        }
+    }
+
+    // Called by the death animation's Animation Event.
+    public void Death()
+    {
+        if (!isDead)
+            return;
+
+        CompleteDeath();
+    }
+
+    private void CompleteDeath()
+    {
+        RaiseDied();
         Destroy(gameObject);
+    }
+
+    protected void RaiseDied()
+    {
+        Died?.Invoke();
     }
 }

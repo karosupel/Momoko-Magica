@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ButterflyMeteor
   m_EditorClassIdentifier: Assembly-CSharp::ButterflyMeteorScript
   abilityName: Butterfly Rain
-  icon: {fileID: 0}
+  icon: {fileID: -1088392537946614031, guid: 6589e30c750847f4782505a88472afac, type: 3}
   levels:
   - rid: 5268780032869007436
   - rid: 2556316711928987726
