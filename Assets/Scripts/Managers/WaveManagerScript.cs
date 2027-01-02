@@ -16,6 +16,7 @@ public class WaveManagerScript : MonoBehaviour
     [SerializeField] float YstartPosition;
     [SerializeField] Camera mainCamera;
     private readonly List<GameObject> activeEnemies = new List<GameObject>();
+    public List<GameObject> ActiveEnemies => activeEnemies;
 
     [SerializeField] Image waveCounterUI;
     [SerializeField] int waveCounter = 0;
@@ -158,5 +159,7 @@ public class WaveManagerScript : MonoBehaviour
 
         Instantiate(orbPrefab, position, Quaternion.identity);
     }
+
+
 
 }
